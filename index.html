@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
@@ -935,6 +935,130 @@
       color: var(--text-secondary);
     }
 
+    .price-real-total {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--cat-3-text);
+    }
+
+    .modal-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .modal-tab-btn {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-page);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .modal-tab-btn[aria-selected="true"] {
+      background-color: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: var(--text-inverse);
+    }
+
+    .lesson-step-card {
+      background-color: var(--bg-surface-warm);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+    }
+
+    .lesson-step-title {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      margin-bottom: 4px;
+    }
+
+    .tutorial-link-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      background-color: var(--bg-page);
+      text-decoration: none;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      transition: border-color var(--transition-fast);
+    }
+
+    .tutorial-link-card:hover {
+      border-color: var(--accent-primary);
+    }
+
+    .tutorial-type-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      background-color: var(--accent-soft);
+      color: var(--accent-primary);
+      margin-right: 6px;
+    }
+
+    .acc-summary-banner {
+      background-color: var(--status-warn-bg);
+      color: var(--status-warn-text);
+      border: 1px solid var(--cat-4-border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.875rem;
+      margin-bottom: 12px;
+    }
+
+    .acc-card {
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px 14px;
+      background-color: var(--bg-surface);
+      margin-bottom: 10px;
+    }
+
+    .acc-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .acc-badge-req {
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      background-color: var(--cat-3-bg);
+      color: var(--cat-3-text);
+    }
+
+    .acc-badge-opt {
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      background-color: var(--bg-surface-warm);
+      color: var(--text-secondary);
+    }
+
     .site-footer {
       margin-top: var(--space-7);
       padding-top: var(--space-4);
@@ -1136,576 +1260,1336 @@
   <!-- 單一結構化資料來源（完整嵌入 data.json，支援 file:// 離線開啟） -->
   <script id="steam-board-data" type="application/json">
 {
-  "metadata": {
-    "title": "STEAM 教學開發板選品與校內採購指南資料庫",
-    "checkedAt": "2026-12-09",
-    "currency": "TWD",
-    "targetAudience": "國小中高年級～國中創客／資訊教師、設備組與學校行政採購",
-    "totalBoards": 9,
-    "notes": "價格皆為 2026 年查核台灣常見創客教育通路（奧斯丁國際 OURSTEAM、傑森創工、飆機器人、凱斯電子、台灣物聯科技、蝦皮／露天官方或授權賣場）之近期參考售價；實際學校大量採購建議向代理商索取含稅正式報價單。部分冷門或僅以大型班級套組報價之品項，已標註原廠／國際通路參考價。"
-  },
-  "scenarios": [
-    {
-      "id": "elementary-block-intro",
-      "name": "國小圖形化入門",
-      "gradeRange": "國小 4～6 年級",
-      "goal": "邏輯運算、內建感測器互動、簡易機構控制（MakeCode / Mind+ / Scratch）",
-      "painPoints": [
-        "杜邦線插拔易鬆脫或插錯燒毀",
-        "40 分鐘一節課，發收器材就花掉 10 分鐘",
-        "學生電腦操作不熟，驅動程式安裝常卡關"
-      ],
-      "recommendedBoardIds": ["microbit-v2", "microbit-expansion-kit", "sam-labs-kit"],
-      "rationale": "免接線或防呆接頭設計，開機即可用 MakeCode 或圖形化積木上課，大幅壓低發收器材與除錯時間。"
-    },
-    {
-      "id": "junior-high-circuits",
-      "name": "國中電路與程式進階",
-      "gradeRange": "國中 7～9 年級",
-      "goal": "數位／類比訊號、麵包板接線、C/C++（Arduino IDE）或 MicroPython 實作",
-      "painPoints": [
-        "麵包板接線雜亂，老師一人難顧 30 人除錯",
-        "相容板晶片（如 CH340）在學校電腦需另裝驅動",
-        "零件散落、電阻／LED 腳位折斷耗損率高"
-      ],
-      "recommendedBoardIds": ["arduino-uno-r3-compatible", "arduino-uno-r3-official", "breadboard-base-plate"],
-      "rationale": "5V 邏輯電平耐操、教學資源最豐富，搭配壓克力固定底板與分格學習箱可解決散落與接線鬆脫問題。"
-    },
-    {
-      "id": "aiot-networking",
-      "name": "AIoT 連網專題",
-      "gradeRange": "國中 8～9 年級／資優社團",
-      "goal": "Wi-Fi / BLE 連網、雲端資料上傳（MQTT / Google Sheets）、簡易 AI 影像／語音辨識",
-      "painPoints": [
-        "學校 Wi-Fi 有防火牆或需網頁認證，開發板連網易失敗",
-        "3.3V 與 5V 腳位電壓混用導致感測器或主板燒毀",
-        "專題進度不一，板子借出後歸還與重置管理不易"
-      ],
-      "recommendedBoardIds": ["esp32-s3-devkit", "mpython-2", "makeblock-mbot2"],
-      "rationale": "ESP32 系列內建 2.4GHz Wi-Fi 與藍牙，掌控板 2.0 與 CyberPi 更整合螢幕與感測器，適合快速做出連網與 AI 專題。"
-    },
-    {
-      "id": "robotics-classroom-storage",
-      "name": "機器人機構與教室收納管理",
-      "gradeRange": "國小高年級～國中",
-      "goal": "循跡車、避障車、藍牙遙控、跨科整合專題",
-      "painPoints": [
-        "乾電池耗材費高、鋰電池又有充電安全疑慮",
-        "機構螺絲鬆脫、零件遺失，下一班接手無法直接上課",
-        "套組體積大，若無標準化收納箱，教室儲藏空間爆滿"
-      ],
-      "recommendedBoardIds": ["makeblock-mbot2", "microbit-expansion-kit", "breadboard-base-plate"],
-      "rationale": "採用 RJ25 或 3-pin 防呆接頭與專用充電電池方案，搭配固定底板與標準收納箱，可顯著提升跨班級重複使用率。"
-    }
-  ],
-  "boards": [
-    {
-      "id": "microbit-v2",
-      "category": "microbit",
-      "categoryLabel": "micro:bit 系列",
-      "name": "BBC micro:bit V2.2",
-      "tagline": "國小中高年級首選入門板，內建 5×5 LED 矩陣、麥克風與喇叭，免接線即可上 6～8 週基礎課",
-      "gradeLevels": ["國小 4 年級", "國小 5 年級", "國小 6 年級", "國中 7 年級"],
-      "scenarios": ["elementary-block-intro"],
-      "singleBoardPriceTwd": {
-        "min": 840,
-        "max": 950,
-        "note": "僅含 V2.2 主板本體與原廠包裝"
-      },
-      "starterKitPriceTwd": {
-        "min": 900,
-        "max": 960,
-        "label": "micro:bit V2.2 Go 原廠體驗套件組",
-        "note": "含 V2.2 主板、電池盒、AAA 電池×2、Micro-USB 傳輸線（如奧斯丁國際 MCB016 約 NT$907）"
-      },
-      "recommendedClassBudgetUnit": 950,
-      "languages": ["MakeCode 積木", "Python", "JavaScript", "Scratch"],
-      "connectivity": ["Bluetooth 5.0", "2.4GHz 無線廣播", "Micro-USB"],
-      "wiringDifficulty": 1,
-      "classroomStorageScore": 5,
-      "scores": {
-        "easeOfUse": 5,
-        "expandability": 4,
-        "connectivity": 4,
-        "budgetFriendly": 4,
-        "classroomDurability": 5
-      },
-      "bestFor": [
-        "國小資訊課與社團零接線程式入門",
-        "無線廣播互動遊戲與簡易穿戴式專題",
-        "40 分鐘短節數快速發收器材"
-      ],
-      "watchOuts": [
-        "務必確認採購 V2.2（勿買 V1.5 庫存），V2 才內建喇叭與麥克風",
-        "Go 套組附的 AAA 電池盒長期耗材費高，建議改用 USB 供電或充電鋰電池擴充板",
-        "跨班級使用時，記得請學生下課前清除或覆寫個人程式"
-      ],
-      "accessoriesNeeded": [
-        "Micro-USB 傳輸線（建議備用 20%）",
-        "矽膠保護套或壓克力保護殼（防靜電與摔落）",
-        "分格收納盒（可一次收納 15～30 片）"
-      ],
-      "sources": [
-        {
-          "title": "奧斯丁國際 OURSTEAM（BBC micro:bit V2 Go 套件）",
-          "url": "https://www.oursteam.com.tw",
-          "priceObserved": "約 NT$907",
-          "checkedAt": "2026-12-09"
-        },
-        {
-          "title": "台灣物聯科技 TaiwanIOT（micro:bit V2.21 單板）",
-          "url": "https://www.taiwaniot.com.tw",
-          "priceObserved": "NT$840 ～ NT$907",
-          "checkedAt": "2026-12-09"
-        }
-      ]
-    },
-    {
-      "id": "microbit-expansion-kit",
-      "category": "microbit",
-      "categoryLabel": "micro:bit 系列",
-      "name": "micro:bit 擴充板／感測器入門套組",
-      "tagline": "搭配 PH2.0 / Grove 防呆接頭或鱷魚夾，讓 micro:bit 無痛進階自走車與智慧感測專題",
-      "gradeLevels": ["國小 5 年級", "國小 6 年級", "國中 7 年級", "國中 8 年級"],
-      "scenarios": ["elementary-block-intro", "robotics-classroom-storage"],
-      "singleBoardPriceTwd": null,
-      "singleBoardPriceNote": "本品項為擴充板與感測器套組，通常不含 micro:bit V2.2 主板（或需另外選購含主板組合）",
-      "starterKitPriceTwd": {
-        "min": 785,
-        "max": 1800,
-        "label": "入門感測器套件／含主板教學箱",
-        "note": "不含主板入門小套件約 NT$785（傑森創工）；若含 micro:bit V2.2 主板與多款感測器／小車套組約 NT$1,500～NT$1,800"
-      },
-      "recommendedClassBudgetUnit": 1650,
-      "languages": ["MakeCode 積木", "Python", "Scratch"],
-      "connectivity": ["依搭配之 micro:bit 主板（BLE / 無線廣播）"],
-      "wiringDifficulty": 2,
-      "classroomStorageScore": 4,
-      "scores": {
-        "easeOfUse": 4,
-        "expandability": 5,
-        "connectivity": 4,
-        "budgetFriendly": 4,
-        "classroomDurability": 4
-      },
-      "bestFor": [
-        "國小高年級自走車、智慧盆栽、環境感測專題",
-        "希望從免接線過渡到外接伺服馬達與感測器的課程"
-      ],
-      "watchOuts": [
-        "校內採購建議統一同一家擴充板腳位（如統一 PH2.0 3-pin 防呆接頭），避免不同批次感測器無法互通",
-        "購買前確認套件價格是否已包含 micro:bit V2.2 主板"
-      ],
-      "accessoriesNeeded": [
-        "micro:bit V2.2 主板（若套組未含）",
-        "18650 充電電池或 5V 行動電源（驅動馬達必備）",
-        "備用 3-pin 防呆連接線"
-      ],
-      "sources": [
-        {
-          "title": "傑森創工 JMaker（micro:bit 入門小套件）",
-          "url": "https://www.jmaker.com.tw",
-          "priceObserved": "約 NT$785（不含主板）",
-          "checkedAt": "2026-12-09"
-        },
-        {
-          "title": "凱斯電子 KAISE（KSRobot micro:bit 擴展套件）",
-          "url": "https://www.kaise.com.tw",
-          "priceObserved": "約 NT$1,200 ～ NT$1,800（視套件規格）",
-          "checkedAt": "2026-12-09"
-        }
-      ]
-    },
-    {
-      "id": "arduino-uno-r3-compatible",
-      "category": "arduino",
-      "categoryLabel": "Arduino UNO R3 系列",
-      "name": "Arduino UNO R3 優質相容板／入門學習箱",
-      "tagline": "國中電子電路與 C/C++ 語法高 CP 值主力，價格僅原廠 1/3～1/2，適合整班 30 組採購",
-      "gradeLevels": ["國中 7 年級", "國中 8 年級", "國中 9 年級"],
-      "scenarios": ["junior-high-circuits"],
-      "singleBoardPriceTwd": {
-        "min": 285,
-        "max": 325,
-        "note": "台灣教學品牌相容板（含 USB 傳輸線），比白牌更穩定且附中文教學"
-      },
-      "starterKitPriceTwd": {
-        "min": 385,
-        "max": 1150,
-        "label": "創客入門學習套件（含收納盒與感測器）",
-        "note": "基礎入門約 NT$385；含 RFID、溫濕度、超音波、麵包板之大全配學習箱約 NT$1,150"
-      },
-      "recommendedClassBudgetUnit": 850,
-      "languages": ["Arduino C/C++", "Mind+", "mBlock", "Scratch"],
-      "connectivity": ["有線 USB（Type-C 或 USB-B）"],
-      "wiringDifficulty": 4,
-      "classroomStorageScore": 3,
-      "scores": {
-        "easeOfUse": 3,
-        "expandability": 5,
-        "connectivity": 2,
-        "budgetFriendly": 5,
-        "classroomDurability": 4
-      },
-      "bestFor": [
-        "國中資訊／生活科技課數位與類比訊號實作",
-        "預算有限但需一次採購全班 30 組的學校"
-      ],
-      "watchOuts": [
-        "優先選 Type-C 介面，傳統方口 USB-B 線材粗且易損壞學生筆電孔",
-        "若採用 CH340 晶片相容板，需提前將驅動程式裝入學校電腦教室映像檔",
-        "務必選購分格塑膠學習箱並在盒蓋內側貼零件清點圖"
-      ],
-      "accessoriesNeeded": [
-        "UNO 壓克力固定底板＋400/830 孔麵包板",
-        "公對公／公對母杜邦線（消耗品，需多備）",
-        "分格塑膠收納箱"
-      ],
-      "sources": [
-        {
-          "title": "傑森創工 JMaker（Arduino Uno R3 開發板與 RFID 創客學習套件）",
-          "url": "https://www.jmaker.com.tw",
-          "priceObserved": "單板 NT$285～$325；全配套件 NT$385～$1,150",
-          "checkedAt": "2026-12-09"
-        }
-      ]
-    },
-    {
-      "id": "arduino-uno-r3-official",
-      "category": "arduino",
-      "categoryLabel": "Arduino UNO R3 系列",
-      "name": "Arduino UNO R3 義大利原廠板",
-      "tagline": "官方正版授權與極高硬體穩定度，免額外裝 CH340 驅動，適合重視穩定度與競賽之專題",
-      "gradeLevels": ["國中 7 年級", "國中 8 年級", "國中 9 年級"],
-      "scenarios": ["junior-high-circuits"],
-      "singleBoardPriceTwd": {
-        "min": 650,
-        "max": 900,
-        "note": "義大利原廠正版進口單板（視各通路進貨成本而定）"
-      },
-      "starterKitPriceTwd": {
-        "min": 1500,
-        "max": 2500,
-        "label": "原廠板搭配感測器入門學習箱",
-        "note": "依搭配的感測器數量（如 24 款感測套件）與收納盒規格而定"
-      },
-      "recommendedClassBudgetUnit": 1200,
-      "languages": ["Arduino C/C++", "Mind+", "mBlock"],
-      "connectivity": ["有線 USB-B"],
-      "wiringDifficulty": 4,
-      "classroomStorageScore": 3,
-      "scores": {
-        "easeOfUse": 3,
-        "expandability": 5,
-        "connectivity": 2,
-        "budgetFriendly": 2,
-        "classroomDurability": 5
-      },
-      "bestFor": [
-        "預算充足且指定原廠正品的機關採購",
-        "代表學校參加科展或機器人競賽之穩定主控"
-      ],
-      "watchOuts": [
-        "單價為相容板的 2～3 倍，大量採購需評估年度設備預算",
-        "傳統 USB-B 接頭需準備對應線材，避免與學生手機線混淆"
-      ],
-      "accessoriesNeeded": [
-        "USB-A 轉 USB-B 傳輸線",
-        "UNO 壓克力固定底板＋麵包板",
-        "分格收納箱"
-      ],
-      "sources": [
-        {
-          "title": "飆機器人 Robofun（Arduino Uno Rev3 義大利原廠）",
-          "url": "https://www.playrobot.com",
-          "priceObserved": "單板約 NT$650 ～ NT$900",
-          "checkedAt": "2026-12-09"
-        }
-      ]
-    },
-    {
-      "id": "esp32-s3-devkit",
-      "category": "esp32",
-      "categoryLabel": "ESP32 / ESP32-S3 系列",
-      "name": "ESP32 / ESP32-S3 開發板（N16R8）",
-      "tagline": "國中進階 AIoT 與邊緣 AI 專題主力，內建 Wi-Fi 與藍牙，運算與記憶體遠勝 UNO",
-      "gradeLevels": ["國中 8 年級", "國中 9 年級"],
-      "scenarios": ["aiot-networking"],
-      "singleBoardPriceTwd": {
-        "min": 255,
-        "max": 400,
-        "note": "標準 ESP32 約 NT$255；ESP32-S3 N16R8（16MB Flash / 8MB PSRAM）約 NT$335～$400"
-      },
-      "starterKitPriceTwd": {
-        "min": 580,
-        "max": 950,
-        "label": "ESP32-S3 含專用擴展板與 IoT 感測套件",
-        "note": "含 GPIO 擴展板（約 NT$245）、麵包板、溫濕度與常用連網感測器"
-      },
-      "recommendedClassBudgetUnit": 650,
-      "languages": ["MicroPython", "Arduino C/C++", "Mind+"],
-      "connectivity": ["2.4GHz Wi-Fi", "Bluetooth 5.0 (BLE)", "USB Type-C"],
-      "wiringDifficulty": 5,
-      "classroomStorageScore": 3,
-      "scores": {
-        "easeOfUse": 2,
-        "expandability": 5,
-        "connectivity": 5,
-        "budgetFriendly": 5,
-        "classroomDurability": 3
-      },
-      "bestFor": [
-        "MQTT 物聯網儀表板與雲端資料記錄（Google Sheets）",
-        "資優社團或專題製作（TinyML 簡易語音／影像辨識）"
-      ],
-      "watchOuts": [
-        "全系列為 3.3V 邏輯電平，不可直接輸入 5V 訊號，否則極易燒毀 GPIO",
-        "裸板寬度較寬，插在一般 830 孔麵包板上會佔滿兩側孔位，務必搭配專用擴充座",
-        "僅支援 2.4GHz Wi-Fi（不支援 5GHz），上課前需確認校園網路環境"
-      ],
-      "accessoriesNeeded": [
-        "ESP32 專用 GPIO 擴展板（含穩壓與防反接）",
-        "資料傳輸用 Type-C 線（勿用純充電線）",
-        "3.3V 相容感測器模組"
-      ],
-      "sources": [
-        {
-          "title": "傑森創工 JMaker（ESP32-S3 N16R8 開發板與 GPIO 擴展板）",
-          "url": "https://www.jmaker.com.tw",
-          "priceObserved": "單板 NT$335；擴展板 NT$245",
-          "checkedAt": "2026-12-09"
-        },
-        {
-          "title": "台灣智能感測科技（ESP32-S3 開發板與轉板）",
-          "url": "https://www.taiwansensor.com.tw",
-          "priceObserved": "單板 NT$200～$350",
-          "checkedAt": "2026-12-09"
-        }
-      ]
-    },
-    {
-      "id": "mpython-2",
-      "category": "esp32",
-      "categoryLabel": "ESP32 / ESP32-S3 系列",
-      "name": "掌控板 2.0（mPython ESP32 教學板）",
-      "tagline": "把 ESP32、OLED 螢幕、RGB 燈與多種感測器整合在一片板上，免接線即可上 AIoT 與 Python",
-      "gradeLevels": ["國小 6 年級", "國中 7 年級", "國中 8 年級", "國中 9 年級"],
-      "scenarios": ["aiot-networking", "elementary-block-intro"],
-      "singleBoardPriceTwd": {
-        "min": 1300,
-        "max": 1400,
-        "note": "蝦皮／飆機器人等台灣創客賣場單機現貨參考價"
-      },
-      "starterKitPriceTwd": {
-        "min": 1600,
-        "max": 2500,
-        "label": "掌控板 2.0 含擴展板與基礎感測套件",
-        "note": "基礎擴充套件約 NT$1,600～$2,500；大型創客培訓豪華套組（如樂動魔盒）可達 NT$8,000 以上"
-      },
-      "recommendedClassBudgetUnit": 1400,
-      "languages": ["Mind+ 圖形化", "Python (mPython)", "Arduino C/C++"],
-      "connectivity": ["2.4GHz Wi-Fi", "Bluetooth", "USB Type-C"],
-      "wiringDifficulty": 1,
-      "classroomStorageScore": 5,
-      "scores": {
-        "easeOfUse": 5,
-        "expandability": 4,
-        "connectivity": 5,
-        "budgetFriendly": 3,
-        "classroomDurability": 4
-      },
-      "bestFor": [
-        "想教 Python 與 Wi-Fi 物聯網，但不想讓學生在麵包板除錯的班級",
-        "螢幕顯示互動遊戲、氣象站與語音辨識入門"
-      ],
-      "watchOuts": [
-        "單板價格高於裸 ESP32 約 3～4 倍，採購需衡量班級人數與預算",
-        "金手指邊緣接腳若需外接馬達，仍需搭配專用擴展板"
-      ],
-      "accessoriesNeeded": [
-        "USB Type-C 傳輸線",
-        "矽膠保護套（保護板載 OLED 螢幕）"
-      ],
-      "sources": [
-        {
-          "title": "蝦皮購物－飆機器人等台灣創客賣場（掌控板 2.0）",
-          "url": "https://shopee.tw",
-          "priceObserved": "單機約 NT$1,300 ～ NT$1,400",
-          "checkedAt": "2026-12-09"
-        }
-      ]
-    },
-    {
-      "id": "makeblock-mbot2",
-      "category": "robotics",
-      "categoryLabel": "機器人與無線模組主控板",
-      "name": "Makeblock mBot2（CyberPi 智慧機器人）",
-      "tagline": "搭載 CyberPi 彩屏主控板與編碼馬達，支援 Scratch 與 Python，校內機器人與競賽主力",
-      "gradeLevels": ["國小 5 年級", "國小 6 年級", "國中 7 年級", "國中 8 年級", "國中 9 年級"],
-      "scenarios": ["robotics-classroom-storage", "aiot-networking"],
-      "singleBoardPriceTwd": null,
-      "singleBoardPriceNote": "mBot2 為完整輪型機器人教育套裝（內含 CyberPi 主控板、底盤、編碼馬達與感測器）",
-      "starterKitPriceTwd": {
-        "min": 4980,
-        "max": 5500,
-        "label": "mBot2 智慧機器人標準教育套裝",
-        "note": "台灣授權經銷商標準價約 NT$4,980（含教材組合包約 NT$4,980～$5,500；第一代 mBot v1.1 約 NT$3,000～$3,500）"
-      },
-      "recommendedClassBudgetUnit": 4980,
-      "languages": ["mBlock 積木", "Python"],
-      "connectivity": ["2.4GHz Wi-Fi", "Bluetooth", "USB Type-C"],
-      "wiringDifficulty": 1,
-      "classroomStorageScore": 4,
-      "scores": {
-        "easeOfUse": 5,
-        "expandability": 4,
-        "connectivity": 5,
-        "budgetFriendly": 2,
-        "classroomDurability": 5
-      },
-      "bestFor": [
-        "國小高年級～國中循跡車、避障車與機器人競賽",
-        "跨科整合專題與資優社團 AIoT 機器人課程"
-      ],
-      "watchOuts": [
-        "建議每 2～3 位學生共用 1 台以控制採購預算",
-        "防呆線材卡榫若被學生暴力拔除易斷裂，採購時建議多備 20% 備用線材",
-        "預設電池與充電管理需規劃教室集中充電區"
-      ],
-      "accessoriesNeeded": [
-        "備用連接線材與螺絲包",
-        "標準化塑膠收納箱（可整台平放）",
-        "USB Type-C 充電線／多孔充電座"
-      ],
-      "sources": [
-        {
-          "title": "奧斯丁國際 OURSTEAM（Makeblock mBot2 智慧機器人）",
-          "url": "https://www.oursteam.com.tw",
-          "priceObserved": "約 NT$4,980",
-          "checkedAt": "2026-12-09"
-        },
-        {
-          "title": "智觀科創／台灣授權經銷商（mBot2 教育套裝）",
-          "url": "https://www.icci.com.tw",
-          "priceObserved": "NT$4,980 ～ NT$5,500",
-          "checkedAt": "2026-12-09"
-        }
-      ]
-    },
-    {
-      "id": "sam-labs-kit",
-      "category": "robotics",
-      "categoryLabel": "機器人與無線模組主控板",
-      "name": "SAM Labs 無線藍牙積木模組套組",
-      "tagline": "完全免接線的藍牙無線積木模組，拖拉連線即可運作，適合國小中低～高年級創意發想",
-      "gradeLevels": ["國小 4 年級", "國小 5 年級", "國小 6 年級"],
-      "scenarios": ["elementary-block-intro", "robotics-classroom-storage"],
-      "singleBoardPriceTwd": null,
-      "singleBoardPriceNote": "SAM Labs 僅以無線模組套組形式販售，不單獨零售單一模組",
-      "starterKitPriceTwd": {
-        "min": 2850,
-        "max": 5800,
-        "label": "Alpha Kit / STEAM Kit 入門套組",
-        "note": "Alpha Kit 台灣網購約 NT$2,850；大型 Classroom Kit（供 30 人）國際通路參考價約 USD 800～1,600（約 NT$25,600～$51,200），需洽台灣獨家代理廣天國際專案報價"
-      },
-      "recommendedClassBudgetUnit": 2850,
-      "languages": ["SAM Studio 圖形化流程", "Blockly"],
-      "connectivity": ["Bluetooth (BLE) 無線配對"],
-      "wiringDifficulty": 1,
-      "classroomStorageScore": 5,
-      "scores": {
-        "easeOfUse": 5,
-        "expandability": 2,
-        "connectivity": 4,
-        "budgetFriendly": 2,
-        "classroomDurability": 4
-      },
-      "bestFor": [
-        "完全不想碰電線與電路的國小創意設計課程",
-        "快速原型驗證與跨領域（自然／藝術）互動裝置"
-      ],
-      "watchOuts": [
-        "單價較高且擴充性不如開源開發板（無法接第三方感測器）",
-        "教室內若同時有 30 組藍牙模組，需做好模組編號與配對管理，避免連錯組別"
-      ],
-      "accessoriesNeeded": [
-        "平板或支援藍牙的筆電（Windows / Chromebook / iPad）",
-        "多孔 USB 充電座（為無線積木充電）"
-      ],
-      "sources": [
-        {
-          "title": "廣天國際有限公司（SAM Labs 台灣獨家代理）",
-          "url": "https://www.calculator.com.tw",
-          "priceObserved": "Alpha Kit 約 NT$2,850；班級套組需專案詢價",
-          "checkedAt": "2026-12-09"
-        },
-        {
-          "title": "Midwest Technology Products（國際通路 Classroom Kit 參考價）",
-          "url": "https://www.midwesttechnology.com",
-          "priceObserved": "原廠／國際通路參考價 USD 800 ～ USD 1,600",
-          "checkedAt": "2026-12-09"
-        }
-      ]
-    },
-    {
-      "id": "breadboard-base-plate",
-      "category": "prototyping",
-      "categoryLabel": "萬用基礎板 / 原型板",
-      "name": "UNO / ESP32 麵包板整合固定底座",
-      "tagline": "把主控板與麵包板鎖在同一片壓克力底板上，徹底解決學生拿起來線就全散的教室惡夢",
-      "gradeLevels": ["國小 6 年級", "國中 7 年級", "國中 8 年級", "國中 9 年級"],
-      "scenarios": ["junior-high-circuits", "robotics-classroom-storage"],
-      "singleBoardPriceTwd": {
-        "min": 25,
-        "max": 80,
-        "note": "通用白牌壓克力底板約 NT$25～$40；傑森創工 UNO R3 實驗平臺含螺絲腳墊約 NT$70～$80"
-      },
-      "starterKitPriceTwd": {
-        "min": 150,
-        "max": 250,
-        "label": "壓克力固定底板＋400/830 孔麵包板整合組",
-        "note": "含底板、麵包板、固定銅柱螺絲與基礎杜邦線（不含主控板）"
-      },
-      "recommendedClassBudgetUnit": 200,
-      "languages": ["不適用（硬體固定輔具）"],
-      "connectivity": ["不適用（硬體固定輔具）"],
-      "wiringDifficulty": 2,
-      "classroomStorageScore": 5,
-      "scores": {
-        "easeOfUse": 4,
-        "expandability": 5,
-        "connectivity": 1,
-        "budgetFriendly": 5,
-        "classroomDurability": 4
-      },
-      "bestFor": [
-        "搭配 Arduino UNO R3 或 ESP32 進行多週連續專題實作",
-        "下課免拆線直接平放疊收入教室標準收納箱"
-      ],
-      "watchOuts": [
-        "採購前先量好教室現有收納箱內徑，確保底板尺寸可平放",
-        "單買裸麵包板背膠容易黏死或脫落，務必選有螺絲鎖孔的整合底板"
-      ],
-      "accessoriesNeeded": [
-        "400 孔或 830 孔麵包板",
-        "M3 銅柱與螺絲包（建議多備）"
-      ],
-      "sources": [
-        {
-          "title": "傑森創工 JMaker（Arduino 實驗平臺 UNO R3 底板）",
-          "url": "https://www.jmaker.com.tw",
-          "priceObserved": "NT$70 ～ NT$80（單底板）",
-          "checkedAt": "2026-12-09"
-        },
-        {
-          "title": "露天拍賣／iCShop（通用 UNO R3 壓克力實驗底板）",
-          "url": "https://www.ruten.com.tw",
-          "priceObserved": "NT$25 ～ NT$40（單底板）",
-          "checkedAt": "2026-12-09"
-        }
-      ]
-    }
-  ]
+    "metadata":  {
+                     "title":  "STEAM 教學開發板選品與校內採購指南資料庫",
+                     "checkedAt":  "2026-12-09",
+                     "currency":  "TWD",
+                     "targetAudience":  "國小中高年級～國中創客／資訊教師、設備組與學校行政採購",
+                     "totalBoards":  9,
+                     "notes":  "價格皆為 2026 年查核台灣常見創客教育通路（奧斯丁國際 OURSTEAM、傑森創工、飆機器人、凱斯電子、台灣物聯科技、蝦皮／露天官方或授權賣場）之近期參考售價；實際學校大量採購建議向代理商索取含稅正式報價單。部分冷門或僅以大型班級套組報價之品項，已標註原廠／國際通路參考價。"
+                 },
+    "scenarios":  [
+                      {
+                          "id":  "elementary-block-intro",
+                          "name":  "國小圖形化入門",
+                          "gradeRange":  "國小 4～6 年級",
+                          "goal":  "邏輯運算、內建感測器互動、簡易機構控制（MakeCode / Mind+ / Scratch）",
+                          "painPoints":  [
+                                             "杜邦線插拔易鬆脫或插錯燒毀",
+                                             "40 分鐘一節課，發收器材就花掉 10 分鐘",
+                                             "學生電腦操作不熟，驅動程式安裝常卡關"
+                                         ],
+                          "recommendedBoardIds":  [
+                                                      "microbit-v2",
+                                                      "microbit-expansion-kit",
+                                                      "sam-labs-kit"
+                                                  ],
+                          "rationale":  "免接線或防呆接頭設計，開機即可用 MakeCode 或圖形化積木上課，大幅壓低發收器材與除錯時間。"
+                      },
+                      {
+                          "id":  "junior-high-circuits",
+                          "name":  "國中電路與程式進階",
+                          "gradeRange":  "國中 7～9 年級",
+                          "goal":  "數位／類比訊號、麵包板接線、C/C++（Arduino IDE）或 MicroPython 實作",
+                          "painPoints":  [
+                                             "麵包板接線雜亂，老師一人難顧 30 人除錯",
+                                             "相容板晶片（如 CH340）在學校電腦需另裝驅動",
+                                             "零件散落、電阻／LED 腳位折斷耗損率高"
+                                         ],
+                          "recommendedBoardIds":  [
+                                                      "arduino-uno-r3-compatible",
+                                                      "arduino-uno-r3-official",
+                                                      "breadboard-base-plate"
+                                                  ],
+                          "rationale":  "5V 邏輯電平耐操、教學資源最豐富，搭配壓克力固定底板與分格學習箱可解決散落與接線鬆脫問題。"
+                      },
+                      {
+                          "id":  "aiot-networking",
+                          "name":  "AIoT 連網專題",
+                          "gradeRange":  "國中 8～9 年級／資優社團",
+                          "goal":  "Wi-Fi / BLE 連網、雲端資料上傳（MQTT / Google Sheets）、簡易 AI 影像／語音辨識",
+                          "painPoints":  [
+                                             "學校 Wi-Fi 有防火牆或需網頁認證，開發板連網易失敗",
+                                             "3.3V 與 5V 腳位電壓混用導致感測器或主板燒毀",
+                                             "專題進度不一，板子借出後歸還與重置管理不易"
+                                         ],
+                          "recommendedBoardIds":  [
+                                                      "esp32-s3-devkit",
+                                                      "mpython-2",
+                                                      "makeblock-mbot2"
+                                                  ],
+                          "rationale":  "ESP32 系列內建 2.4GHz Wi-Fi 與藍牙，掌控板 2.0 與 CyberPi 更整合螢幕與感測器，適合快速做出連網與 AI 專題。"
+                      },
+                      {
+                          "id":  "robotics-classroom-storage",
+                          "name":  "機器人機構與教室收納管理",
+                          "gradeRange":  "國小高年級～國中",
+                          "goal":  "循跡車、避障車、藍牙遙控、跨科整合專題",
+                          "painPoints":  [
+                                             "乾電池耗材費高、鋰電池又有充電安全疑慮",
+                                             "機構螺絲鬆脫、零件遺失，下一班接手無法直接上課",
+                                             "套組體積大，若無標準化收納箱，教室儲藏空間爆滿"
+                                         ],
+                          "recommendedBoardIds":  [
+                                                      "makeblock-mbot2",
+                                                      "microbit-expansion-kit",
+                                                      "breadboard-base-plate"
+                                                  ],
+                          "rationale":  "採用 RJ25 或 3-pin 防呆接頭與專用充電電池方案，搭配固定底板與標準收納箱，可顯著提升跨班級重複使用率。"
+                      }
+                  ],
+    "boards":  [
+                   {
+                       "id":  "microbit-v2",
+                       "category":  "microbit",
+                       "categoryLabel":  "micro:bit 系列",
+                       "name":  "BBC micro:bit V2.2",
+                       "tagline":  "國小中高年級首選入門板，內建 5×5 LED 矩陣、麥克風與喇叭，免接線即可上 6～8 週基礎課",
+                       "gradeLevels":  [
+                                           "國小 4 年級",
+                                           "國小 5 年級",
+                                           "國小 6 年級",
+                                           "國中 7 年級"
+                                       ],
+                       "scenarios":  [
+                                         "elementary-block-intro"
+                                     ],
+                       "singleBoardPriceTwd":  {
+                                                   "min":  840,
+                                                   "max":  950,
+                                                   "note":  "僅含 V2.2 主板本體與原廠包裝"
+                                               },
+                       "starterKitPriceTwd":  {
+                                                  "min":  900,
+                                                  "max":  960,
+                                                  "label":  "micro:bit V2.2 Go 原廠體驗套件組",
+                                                  "note":  "含 V2.2 主板、電池盒、AAA 電池×2、Micro-USB 傳輸線（如奧斯丁國際 MCB016 約 NT$907）"
+                                              },
+                       "recommendedClassBudgetUnit":  950,
+                       "languages":  [
+                                         "MakeCode 積木",
+                                         "Python",
+                                         "JavaScript",
+                                         "Scratch"
+                                     ],
+                       "connectivity":  [
+                                            "Bluetooth 5.0",
+                                            "2.4GHz 無線廣播",
+                                            "Micro-USB"
+                                        ],
+                       "wiringDifficulty":  1,
+                       "classroomStorageScore":  5,
+                       "scores":  {
+                                      "easeOfUse":  5,
+                                      "expandability":  4,
+                                      "connectivity":  4,
+                                      "budgetFriendly":  4,
+                                      "classroomDurability":  5
+                                  },
+                       "bestFor":  [
+                                       "國小資訊課與社團零接線程式入門",
+                                       "無線廣播互動遊戲與簡易穿戴式專題",
+                                       "40 分鐘短節數快速發收器材"
+                                   ],
+                       "watchOuts":  [
+                                         "務必確認採購 V2.2（勿買 V1.5 庫存），V2 才內建喇叭與麥克風",
+                                         "Go 套組附的 AAA 電池盒長期耗材費高，建議改用 USB 供電或充電鋰電池擴充板",
+                                         "跨班級使用時，記得請學生下課前清除或覆寫個人程式"
+                                     ],
+                       "accessoriesNeeded":  [
+                                                 "Micro-USB 傳輸線（建議備用 20%）",
+                                                 "矽膠保護套或壓克力保護殼（防靜電與摔落）",
+                                                 "分格收納盒（可一次收納 15～30 片）"
+                                             ],
+                       "sources":  [
+                                       {
+                                           "title":  "奧斯丁國際 OURSTEAM（BBC micro:bit V2 Go 套件）",
+                                           "url":  "https://www.oursteam.com.tw",
+                                           "priceObserved":  "約 NT$907",
+                                           "checkedAt":  "2026-12-09"
+                                       },
+                                       {
+                                           "title":  "台灣物聯科技 TaiwanIOT（micro:bit V2.21 單板）",
+                                           "url":  "https://www.taiwaniot.com.tw",
+                                           "priceObserved":  "NT$840 ～ NT$907",
+                                           "checkedAt":  "2026-12-09"
+                                       }
+                                   ],
+                       "realTotalWithAccessoriesTwd":  {
+                                                           "summary":  "含 V2.2 主板 + Micro-USB 傳輸線 + 矽膠保護套 + 分格收納盒（若上感測器需另購擴充板）",
+                                                           "min":  1050,
+                                                           "max":  1350
+                                                       },
+                       "classroomGuide":  {
+                                              "lessonFlow":  [
+                                                                 {
+                                                                     "activity":  "用 MakeCode 積木在 5×5 LED 畫出愛心、姓名跑馬燈，練習下載 .hex 檔拖進 MICROBIT 磁碟。",
+                                                                     "step":  "第 1～2 節｜認識與點亮"
+                                                                 },
+                                                                 {
+                                                                     "activity":  "利用板載 A/B 按鈕、加速度計與麥克風，製作「搖一搖骰子」、「拍手計分器」或「電子羅盤」。",
+                                                                     "step":  "第 3～4 節｜內建感測器互動"
+                                                                 },
+                                                                 {
+                                                                     "activity":  "兩兩一組使用 2.4GHz Radio 廣播積木，實作「無線摩斯密碼」或「搶答按鈴系統」。",
+                                                                     "step":  "第 5～6 節｜無線廣播小專題"
+                                                                 }
+                                                             ],
+                                              "prepTime":  "免裝任何驅動！教室電腦只需有 Chrome/Edge 瀏覽器開啟 MakeCode 網頁版，發下主板與 Micro-USB 線即可上課。",
+                                              "tutorials":  [
+                                                                {
+                                                                    "title":  "Microsoft MakeCode 官方線上編輯器（含模擬器）",
+                                                                    "url":  "https://makecode.microbit.org/",
+                                                                    "note":  "免安裝軟體，內建虛擬板子可先測試程式",
+                                                                    "type":  "網站教學"
+                                                                },
+                                                                {
+                                                                    "title":  "STEAM 教育學習網－micro:bit 百篇圖文教學",
+                                                                    "url":  "https://steam.oxxostudio.tw/regular/microbit/index.html",
+                                                                    "note":  "繁體中文最完整，含 50+ 實作範例與積木解析",
+                                                                    "type":  "網站教學"
+                                                                },
+                                                                {
+                                                                    "title":  "YouTube 搜尋：micro:bit MakeCode 新手入門教學",
+                                                                    "url":  "https://www.youtube.com/results?search_query=micro%3Abit+MakeCode+%E6%95%99%E5%AD%B8",
+                                                                    "note":  "觀看如何將程式透過 USB 下載至主板與基礎實作",
+                                                                    "type":  "影片教學"
+                                                                }
+                                                            ]
+                                          },
+                       "accessories":  [
+                                           {
+                                               "howToUse":  "一端插電腦 USB，一端插 micro:bit 頂部接口，電腦會跳出 MICROBIT 磁碟機。",
+                                               "name":  "Micro-USB 資料傳輸線（1 米）",
+                                               "priceTwd":  "NT$ 35～60",
+                                               "linkLabel":  "奧斯丁國際參考",
+                                               "required":  true,
+                                               "whatItDoes":  "連接電腦燒錄程式與供電（不可用純充電線）",
+                                               "url":  "https://www.oursteam.com.tw"
+                                           },
+                                           {
+                                               "howToUse":  "上課前直接套在 micro:bit 主板上，不影響按鍵與 USB 插拔。",
+                                               "name":  "矽膠保護套 / 壓克力外殼",
+                                               "priceTwd":  "NT$ 60～120",
+                                               "linkLabel":  "傑森創工參考",
+                                               "required":  true,
+                                               "whatItDoes":  "防止學生手汗靜電擊穿晶片，並保護摔落時不受損",
+                                               "url":  "https://www.jmaker.com.tw"
+                                           },
+                                           {
+                                               "howToUse":  "將 micro:bit 垂直插入擴充板插槽，再用 3-pin 杜邦線直插感測器即可。",
+                                               "name":  "IO:bit / 3-pin 防呆擴充板",
+                                               "priceTwd":  "NT$ 220～350",
+                                               "linkLabel":  "凱斯電子參考",
+                                               "required":  false,
+                                               "whatItDoes":  "把金手指引出成 3-pin 防呆接頭，可外接超音波、伺服馬達與溫濕度感測器",
+                                               "url":  "https://www.kaise.com.tw"
+                                           },
+                                           {
+                                               "howToUse":  "每格貼上編號 1～30，學生依座號拿取與歸還。",
+                                               "name":  "30 格教室專用海綿收納箱",
+                                               "priceTwd":  "NT$ 250～400",
+                                               "linkLabel":  "創客收納箱參考",
+                                               "required":  false,
+                                               "whatItDoes":  "下課 1 分鐘快速清點全班 30 片主板是否缺漏",
+                                               "url":  "https://www.jmaker.com.tw"
+                                           }
+                                       ]
+                   },
+                   {
+                       "id":  "microbit-expansion-kit",
+                       "category":  "microbit",
+                       "categoryLabel":  "micro:bit 系列",
+                       "name":  "micro:bit 擴充板／感測器入門套組",
+                       "tagline":  "搭配 PH2.0 / Grove 防呆接頭或鱷魚夾，讓 micro:bit 無痛進階自走車與智慧感測專題",
+                       "gradeLevels":  [
+                                           "國小 5 年級",
+                                           "國小 6 年級",
+                                           "國中 7 年級",
+                                           "國中 8 年級"
+                                       ],
+                       "scenarios":  [
+                                         "elementary-block-intro",
+                                         "robotics-classroom-storage"
+                                     ],
+                       "singleBoardPriceTwd":  null,
+                       "singleBoardPriceNote":  "本品項為擴充板與感測器套組，通常不含 micro:bit V2.2 主板（或需另外選購含主板組合）",
+                       "starterKitPriceTwd":  {
+                                                  "min":  785,
+                                                  "max":  1800,
+                                                  "label":  "入門感測器套件／含主板教學箱",
+                                                  "note":  "不含主板入門小套件約 NT$785（傑森創工）；若含 micro:bit V2.2 主板與多款感測器／小車套組約 NT$1,500～NT$1,800"
+                                              },
+                       "recommendedClassBudgetUnit":  1650,
+                       "languages":  [
+                                         "MakeCode 積木",
+                                         "Python",
+                                         "Scratch"
+                                     ],
+                       "connectivity":  [
+                                            "依搭配之 micro:bit 主板（BLE / 無線廣播）"
+                                        ],
+                       "wiringDifficulty":  2,
+                       "classroomStorageScore":  4,
+                       "scores":  {
+                                      "easeOfUse":  4,
+                                      "expandability":  5,
+                                      "connectivity":  4,
+                                      "budgetFriendly":  4,
+                                      "classroomDurability":  4
+                                  },
+                       "bestFor":  [
+                                       "國小高年級自走車、智慧盆栽、環境感測專題",
+                                       "希望從免接線過渡到外接伺服馬達與感測器的課程"
+                                   ],
+                       "watchOuts":  [
+                                         "校內採購建議統一同一家擴充板腳位（如統一 PH2.0 3-pin 防呆接頭），避免不同批次感測器無法互通",
+                                         "購買前確認套件價格是否已包含 micro:bit V2.2 主板"
+                                     ],
+                       "accessoriesNeeded":  [
+                                                 "micro:bit V2.2 主板（若套組未含）",
+                                                 "18650 充電電池或 5V 行動電源（驅動馬達必備）",
+                                                 "備用 3-pin 防呆連接線"
+                                             ],
+                       "sources":  [
+                                       {
+                                           "title":  "傑森創工 JMaker（micro:bit 入門小套件）",
+                                           "url":  "https://www.jmaker.com.tw",
+                                           "priceObserved":  "約 NT$785（不含主板）",
+                                           "checkedAt":  "2026-12-09"
+                                       },
+                                       {
+                                           "title":  "凱斯電子 KAISE（KSRobot micro:bit 擴展套件）",
+                                           "url":  "https://www.kaise.com.tw",
+                                           "priceObserved":  "約 NT$1,200 ～ NT$1,800（視套件規格）",
+                                           "checkedAt":  "2026-12-09"
+                                       }
+                                   ],
+                       "realTotalWithAccessoriesTwd":  {
+                                                           "summary":  "含擴充套組 + micro:bit V2.2 主板（若套組未含）+ 18650 充電電池或行動電源",
+                                                           "min":  1750,
+                                                           "max":  2150
+                                                       },
+                       "classroomGuide":  {
+                                              "lessonFlow":  [
+                                                                 {
+                                                                     "activity":  "認識 3-pin 防呆接頭（GND/VCC/Signal），控制 SG90 伺服馬達轉動角度，做出自動閘門。",
+                                                                     "step":  "第 1～2 節｜防呆接線與馬達控制"
+                                                                 },
+                                                                 {
+                                                                     "activity":  "外接超音波測距與土壤濕度感測器，實作「智慧澆花提醒器」或「倒車雷達」。",
+                                                                     "step":  "第 3～4 節｜環境感測應用"
+                                                                 },
+                                                                 {
+                                                                     "activity":  "結合底盤與雙輪馬達，完成紅外線循跡車或藍牙遙控小車。",
+                                                                     "step":  "第 5～6 節｜自走車／專題整合"
+                                                                 }
+                                                             ],
+                                              "prepTime":  "課前確認全班擴充板皆已先插好 18650 電池（或備妥行動電源），並在 MakeCode 中先測試好擴充積木（Extension）是否能正常載入。",
+                                              "tutorials":  [
+                                                                {
+                                                                    "title":  "Microsoft MakeCode 官方線上編輯器",
+                                                                    "url":  "https://makecode.microbit.org/",
+                                                                    "note":  "點選「擴展 (Extensions)」搜尋擴充板型號即可載入積木",
+                                                                    "type":  "網站教學"
+                                                                },
+                                                                {
+                                                                    "title":  "凱斯電子 KSRobot 教學資源",
+                                                                    "url":  "https://www.kaise.com.tw",
+                                                                    "note":  "台灣常見 3-pin 防呆擴充套件圖文教學",
+                                                                    "type":  "網站教學"
+                                                                },
+                                                                {
+                                                                    "title":  "YouTube 搜尋：micro:bit 擴充板 超音波 伺服馬達 教學",
+                                                                    "url":  "https://www.youtube.com/results?search_query=micro%3Abit+%E6%93%B4%E5%85%85%E6%9D%BF+%E6%95%99%E5%AD%B8",
+                                                                    "note":  "實作外接感測器與自走車組裝示範",
+                                                                    "type":  "影片教學"
+                                                                }
+                                                            ]
+                                          },
+                       "accessories":  [
+                                           {
+                                               "howToUse":  "確認 LED 面朝前垂直插入擴充板插槽到底。",
+                                               "name":  "micro:bit V2.2 主板（若套組未含）",
+                                               "priceTwd":  "NT$ 840～950",
+                                               "linkLabel":  "奧斯丁國際參考",
+                                               "required":  true,
+                                               "whatItDoes":  "擴充板只是轉接座，必須插上 micro:bit 主板才能運作",
+                                               "url":  "https://www.oursteam.com.tw"
+                                           },
+                                           {
+                                               "howToUse":  "裝入擴充板電池座或從擴充板 Micro-USB 口供電，並開啟電源開關。",
+                                               "name":  "18650 充電電池 / 5V 行動電源",
+                                               "priceTwd":  "NT$ 150～300",
+                                               "linkLabel":  "傑森創工參考",
+                                               "required":  true,
+                                               "whatItDoes":  "電腦 USB 電力不足以同時驅動兩顆馬達，必須靠外部電池供電",
+                                               "url":  "https://www.jmaker.com.tw"
+                                           },
+                                           {
+                                               "howToUse":  "對準防呆卡榫直插即可，不會插反燒毀。",
+                                               "name":  "備用 PH2.0 3-pin 防呆連接線（10 條）",
+                                               "priceTwd":  "NT$ 80～120",
+                                               "linkLabel":  "凱斯電子參考",
+                                               "required":  false,
+                                               "whatItDoes":  "替換學生拉扯斷裂的感測器線材",
+                                               "url":  "https://www.kaise.com.tw"
+                                           }
+                                       ]
+                   },
+                   {
+                       "id":  "arduino-uno-r3-compatible",
+                       "category":  "arduino",
+                       "categoryLabel":  "Arduino UNO R3 系列",
+                       "name":  "Arduino UNO R3 優質相容板／入門學習箱",
+                       "tagline":  "國中電子電路與 C/C++ 語法高 CP 值主力，價格僅原廠 1/3～1/2，適合整班 30 組採購",
+                       "gradeLevels":  [
+                                           "國中 7 年級",
+                                           "國中 8 年級",
+                                           "國中 9 年級"
+                                       ],
+                       "scenarios":  [
+                                         "junior-high-circuits"
+                                     ],
+                       "singleBoardPriceTwd":  {
+                                                   "min":  285,
+                                                   "max":  325,
+                                                   "note":  "台灣教學品牌相容板（含 USB 傳輸線），比白牌更穩定且附中文教學"
+                                               },
+                       "starterKitPriceTwd":  {
+                                                  "min":  385,
+                                                  "max":  1150,
+                                                  "label":  "創客入門學習套件（含收納盒與感測器）",
+                                                  "note":  "基礎入門約 NT$385；含 RFID、溫濕度、超音波、麵包板之大全配學習箱約 NT$1,150"
+                                              },
+                       "recommendedClassBudgetUnit":  850,
+                       "languages":  [
+                                         "Arduino C/C++",
+                                         "Mind+",
+                                         "mBlock",
+                                         "Scratch"
+                                     ],
+                       "connectivity":  [
+                                            "有線 USB（Type-C 或 USB-B）"
+                                        ],
+                       "wiringDifficulty":  4,
+                       "classroomStorageScore":  3,
+                       "scores":  {
+                                      "easeOfUse":  3,
+                                      "expandability":  5,
+                                      "connectivity":  2,
+                                      "budgetFriendly":  5,
+                                      "classroomDurability":  4
+                                  },
+                       "bestFor":  [
+                                       "國中資訊／生活科技課數位與類比訊號實作",
+                                       "預算有限但需一次採購全班 30 組的學校"
+                                   ],
+                       "watchOuts":  [
+                                         "優先選 Type-C 介面，傳統方口 USB-B 線材粗且易損壞學生筆電孔",
+                                         "若採用 CH340 晶片相容板，需提前將驅動程式裝入學校電腦教室映像檔",
+                                         "務必選購分格塑膠學習箱並在盒蓋內側貼零件清點圖"
+                                     ],
+                       "accessoriesNeeded":  [
+                                                 "UNO 壓克力固定底板＋400/830 孔麵包板",
+                                                 "公對公／公對母杜邦線（消耗品，需多備）",
+                                                 "分格塑膠收納箱"
+                                             ],
+                       "sources":  [
+                                       {
+                                           "title":  "傑森創工 JMaker（Arduino Uno R3 開發板與 RFID 創客學習套件）",
+                                           "url":  "https://www.jmaker.com.tw",
+                                           "priceObserved":  "單板 NT$285～$325；全配套件 NT$385～$1,150",
+                                           "checkedAt":  "2026-12-09"
+                                       }
+                                   ],
+                       "realTotalWithAccessoriesTwd":  {
+                                                           "summary":  "含 UNO R3 相容板 + 壓克力固定底板 + 400孔麵包板 + 杜邦線/基礎元件包 + 分格收納箱",
+                                                           "min":  950,
+                                                           "max":  1400
+                                                       },
+                       "classroomGuide":  {
+                                              "lessonFlow":  [
+                                                                 {
+                                                                     "activity":  "認識數位腳位（D0～D13）與程式結構 setup()/loop()，點亮第一顆外接 LED。",
+                                                                     "step":  "第 1～2 節｜IDE 與閃爍燈（Blink）"
+                                                                 },
+                                                                 {
+                                                                     "activity":  "使用麵包板接上按鈕開關與可變電阻，透過序列埠監控視窗讀取 0～1023 數值。",
+                                                                     "step":  "第 3～4 節｜數位輸入與類比訊號"
+                                                                 },
+                                                                 {
+                                                                     "activity":  "接上超音波測距（HC-SR04）與蜂鳴器，完成「智慧防盜警報器」。",
+                                                                     "step":  "第 5～6 節｜感測器整合專題"
+                                                                 }
+                                                             ],
+                                              "prepTime":  "課前務必在教室電腦統一安裝好 Arduino IDE 與 CH340 驅動程式（或使用 Mind+ 離線版），並先將底板與麵包板鎖好。",
+                                              "tutorials":  [
+                                                                {
+                                                                    "title":  "傑森創工－Arduino 快速入門教學全集",
+                                                                    "url":  "https://www.jmaker.com.tw",
+                                                                    "note":  "繁體中文圖文最詳細，含 LED、按鈕、超音波、RFID 完整範例",
+                                                                    "type":  "網站教學"
+                                                                },
+                                                                {
+                                                                    "title":  "Arduino 官方文件（Docs）",
+                                                                    "url":  "https://docs.arduino.cc/hardware/uno-rev3/",
+                                                                    "note":  "官方腳位圖與標準函式庫查詢",
+                                                                    "type":  "網站教學"
+                                                                },
+                                                                {
+                                                                    "title":  "YouTube 搜尋：從零開始學 Arduino UNO R3 教學",
+                                                                    "url":  "https://www.youtube.com/results?search_query=%E5%BE%9E%E9%9B%B6%E9%96%8B%E5%A7%8B%E5%AD%B8+Arduino+UNO+R3",
+                                                                    "note":  "影音示範麵包板接線與 IDE 上傳步驟",
+                                                                    "type":  "影片教學"
+                                                                }
+                                                            ]
+                                          },
+                       "accessories":  [
+                                           {
+                                               "howToUse":  "用 M3 銅柱將 UNO 鎖在底板左側，麵包板貼在右側。",
+                                               "name":  "UNO 壓克力固定底板＋400孔麵包板",
+                                               "priceTwd":  "NT$ 150～250",
+                                               "linkLabel":  "傑森創工參考",
+                                               "required":  true,
+                                               "whatItDoes":  "將主控板與麵包板鎖在一起，避免學生拿起來杜邦線全散",
+                                               "url":  "https://www.jmaker.com.tw"
+                                           },
+                                           {
+                                               "howToUse":  "建議老師講台放一盒備品，腳位折斷或線材接觸不良直接更換。",
+                                               "name":  "杜邦線＋LED/電阻消耗品補充包",
+                                               "priceTwd":  "NT$ 100～180",
+                                               "linkLabel":  "傑森創工參考",
+                                               "required":  true,
+                                               "whatItDoes":  "公對公／公對母跳線與 220Ω/10kΩ 電阻為課堂最高消耗品",
+                                               "url":  "https://www.jmaker.com.tw"
+                                           },
+                                           {
+                                               "howToUse":  "下課前 3 分鐘依清點圖歸位，避免元件遺失。",
+                                               "name":  "分格塑膠學習收納箱",
+                                               "priceTwd":  "NT$ 80～150",
+                                               "linkLabel":  "傑森創工參考",
+                                               "required":  true,
+                                               "whatItDoes":  "分類存放感測器與元件，盒蓋內側可貼零件清點表",
+                                               "url":  "https://www.jmaker.com.tw"
+                                           }
+                                       ]
+                   },
+                   {
+                       "id":  "arduino-uno-r3-official",
+                       "category":  "arduino",
+                       "categoryLabel":  "Arduino UNO R3 系列",
+                       "name":  "Arduino UNO R3 義大利原廠板",
+                       "tagline":  "官方正版授權與極高硬體穩定度，免額外裝 CH340 驅動，適合重視穩定度與競賽之專題",
+                       "gradeLevels":  [
+                                           "國中 7 年級",
+                                           "國中 8 年級",
+                                           "國中 9 年級"
+                                       ],
+                       "scenarios":  [
+                                         "junior-high-circuits"
+                                     ],
+                       "singleBoardPriceTwd":  {
+                                                   "min":  650,
+                                                   "max":  900,
+                                                   "note":  "義大利原廠正版進口單板（視各通路進貨成本而定）"
+                                               },
+                       "starterKitPriceTwd":  {
+                                                  "min":  1500,
+                                                  "max":  2500,
+                                                  "label":  "原廠板搭配感測器入門學習箱",
+                                                  "note":  "依搭配的感測器數量（如 24 款感測套件）與收納盒規格而定"
+                                              },
+                       "recommendedClassBudgetUnit":  1200,
+                       "languages":  [
+                                         "Arduino C/C++",
+                                         "Mind+",
+                                         "mBlock"
+                                     ],
+                       "connectivity":  [
+                                            "有線 USB-B"
+                                        ],
+                       "wiringDifficulty":  4,
+                       "classroomStorageScore":  3,
+                       "scores":  {
+                                      "easeOfUse":  3,
+                                      "expandability":  5,
+                                      "connectivity":  2,
+                                      "budgetFriendly":  2,
+                                      "classroomDurability":  5
+                                  },
+                       "bestFor":  [
+                                       "預算充足且指定原廠正品的機關採購",
+                                       "代表學校參加科展或機器人競賽之穩定主控"
+                                   ],
+                       "watchOuts":  [
+                                         "單價為相容板的 2～3 倍，大量採購需評估年度設備預算",
+                                         "傳統 USB-B 接頭需準備對應線材，避免與學生手機線混淆"
+                                     ],
+                       "accessoriesNeeded":  [
+                                                 "USB-A 轉 USB-B 傳輸線",
+                                                 "UNO 壓克力固定底板＋麵包板",
+                                                 "分格收納箱"
+                                             ],
+                       "sources":  [
+                                       {
+                                           "title":  "飆機器人 Robofun（Arduino Uno Rev3 義大利原廠）",
+                                           "url":  "https://www.playrobot.com",
+                                           "priceObserved":  "單板約 NT$650 ～ NT$900",
+                                           "checkedAt":  "2026-12-09"
+                                       }
+                                   ],
+                       "realTotalWithAccessoriesTwd":  {
+                                                           "summary":  "含義大利原廠 UNO R3 + USB-B 傳輸線 + 固定底板 + 麵包板與感測器學習箱",
+                                                           "min":  1550,
+                                                           "max":  2500
+                                                       },
+                       "classroomGuide":  {
+                                              "lessonFlow":  [
+                                                                 {
+                                                                     "activity":  "學習數位輸出與 PWM 呼吸燈控制，理解 5V 電平與限流電阻計算。",
+                                                                     "step":  "第 1～2 節｜電路基礎與 C++ 語法"
+                                                                 },
+                                                                 {
+                                                                     "activity":  "結合溫濕度（DHT11）、光敏電阻與 LCD1602 螢幕製作「教室環境監測站」。",
+                                                                     "step":  "第 3～4 節｜多感測器融合"
+                                                                 },
+                                                                 {
+                                                                     "activity":  "搭配馬達驅動板（L298N）製作穩定的自走車或機械手臂控制核心。",
+                                                                     "step":  "第 5～6 節｜科展／競賽專題"
+                                                                 }
+                                                             ],
+                                              "prepTime":  "義大利原廠板使用官方 ATmega16U2 晶片，Windows 10/11 與 Mac 通常隨插即用免裝 CH340 驅動，只需備妥 USB-B 傳輸線即可。",
+                                              "tutorials":  [
+                                                                {
+                                                                    "title":  "Arduino 官方 UNO R3 入門指南",
+                                                                    "url":  "https://docs.arduino.cc/hardware/uno-rev3/",
+                                                                    "note":  "官方正版硬體規格與 IDE 安裝教學",
+                                                                    "type":  "網站教學"
+                                                                },
+                                                                {
+                                                                    "title":  "飆機器人 Robofun 技術文章",
+                                                                    "url":  "https://www.playrobot.com",
+                                                                    "note":  "結合原廠硬體與機器人專題應用",
+                                                                    "type":  "網站教學"
+                                                                },
+                                                                {
+                                                                    "title":  "YouTube 搜尋：Arduino UNO R3 實作教學",
+                                                                    "url":  "https://www.youtube.com/results?search_query=Arduino+UNO+R3+%E5%AF%A6%E4%BD%9C%E6%95%99%E5%AD%B8",
+                                                                    "note":  "完整麵包板接線與除錯示範",
+                                                                    "type":  "影片教學"
+                                                                }
+                                                            ]
+                                          },
+                       "accessories":  [
+                                           {
+                                               "howToUse":  "插上電腦與主板，確認板載綠色 ON 燈亮起。",
+                                               "name":  "USB-A 轉 USB-B（方口）傳輸線",
+                                               "priceTwd":  "NT$ 50～90",
+                                               "linkLabel":  "飆機器人參考",
+                                               "required":  true,
+                                               "whatItDoes":  "原廠 UNO 採用傳統方口 USB-B，須備妥專用線材",
+                                               "url":  "https://www.playrobot.com"
+                                           },
+                                           {
+                                               "howToUse":  "鎖上銅柱螺絲後固定於學習箱內。",
+                                               "name":  "UNO 壓克力固定底板＋麵包板",
+                                               "priceTwd":  "NT$ 150～250",
+                                               "linkLabel":  "傑森創工參考",
+                                               "required":  true,
+                                               "whatItDoes":  "穩固主板與麵包板，保護底部焊點不碰觸金屬桌面短路",
+                                               "url":  "https://www.jmaker.com.tw"
+                                           },
+                                           {
+                                               "howToUse":  "依課程進度發放對應模組，其餘鎖在教師櫃集中管理。",
+                                               "name":  "感測器擴充學習套件（24 合 1）",
+                                               "priceTwd":  "NT$ 650～1,100",
+                                               "linkLabel":  "飆機器人參考",
+                                               "required":  false,
+                                               "whatItDoes":  "提供豐富感測器供專題與科展選用",
+                                               "url":  "https://www.playrobot.com"
+                                           }
+                                       ]
+                   },
+                   {
+                       "id":  "esp32-s3-devkit",
+                       "category":  "esp32",
+                       "categoryLabel":  "ESP32 / ESP32-S3 系列",
+                       "name":  "ESP32 / ESP32-S3 開發板（N16R8）",
+                       "tagline":  "國中進階 AIoT 與邊緣 AI 專題主力，內建 Wi-Fi 與藍牙，運算與記憶體遠勝 UNO",
+                       "gradeLevels":  [
+                                           "國中 8 年級",
+                                           "國中 9 年級"
+                                       ],
+                       "scenarios":  [
+                                         "aiot-networking"
+                                     ],
+                       "singleBoardPriceTwd":  {
+                                                   "min":  255,
+                                                   "max":  400,
+                                                   "note":  "標準 ESP32 約 NT$255；ESP32-S3 N16R8（16MB Flash / 8MB PSRAM）約 NT$335～$400"
+                                               },
+                       "starterKitPriceTwd":  {
+                                                  "min":  580,
+                                                  "max":  950,
+                                                  "label":  "ESP32-S3 含專用擴展板與 IoT 感測套件",
+                                                  "note":  "含 GPIO 擴展板（約 NT$245）、麵包板、溫濕度與常用連網感測器"
+                                              },
+                       "recommendedClassBudgetUnit":  650,
+                       "languages":  [
+                                         "MicroPython",
+                                         "Arduino C/C++",
+                                         "Mind+"
+                                     ],
+                       "connectivity":  [
+                                            "2.4GHz Wi-Fi",
+                                            "Bluetooth 5.0 (BLE)",
+                                            "USB Type-C"
+                                        ],
+                       "wiringDifficulty":  5,
+                       "classroomStorageScore":  3,
+                       "scores":  {
+                                      "easeOfUse":  2,
+                                      "expandability":  5,
+                                      "connectivity":  5,
+                                      "budgetFriendly":  5,
+                                      "classroomDurability":  3
+                                  },
+                       "bestFor":  [
+                                       "MQTT 物聯網儀表板與雲端資料記錄（Google Sheets）",
+                                       "資優社團或專題製作（TinyML 簡易語音／影像辨識）"
+                                   ],
+                       "watchOuts":  [
+                                         "全系列為 3.3V 邏輯電平，不可直接輸入 5V 訊號，否則極易燒毀 GPIO",
+                                         "裸板寬度較寬，插在一般 830 孔麵包板上會佔滿兩側孔位，務必搭配專用擴充座",
+                                         "僅支援 2.4GHz Wi-Fi（不支援 5GHz），上課前需確認校園網路環境"
+                                     ],
+                       "accessoriesNeeded":  [
+                                                 "ESP32 專用 GPIO 擴展板（含穩壓與防反接）",
+                                                 "資料傳輸用 Type-C 線（勿用純充電線）",
+                                                 "3.3V 相容感測器模組"
+                                             ],
+                       "sources":  [
+                                       {
+                                           "title":  "傑森創工 JMaker（ESP32-S3 N16R8 開發板與 GPIO 擴展板）",
+                                           "url":  "https://www.jmaker.com.tw",
+                                           "priceObserved":  "單板 NT$335；擴展板 NT$245",
+                                           "checkedAt":  "2026-12-09"
+                                       },
+                                       {
+                                           "title":  "台灣智能感測科技（ESP32-S3 開發板與轉板）",
+                                           "url":  "https://www.taiwansensor.com.tw",
+                                           "priceObserved":  "單板 NT$200～$350",
+                                           "checkedAt":  "2026-12-09"
+                                       }
+                                   ],
+                       "realTotalWithAccessoriesTwd":  {
+                                                           "summary":  "含 ESP32-S3 主板 + 專用 GPIO 擴展板 + 資料傳輸 Type-C 線 + 3.3V 基礎感測套件",
+                                                           "min":  650,
+                                                           "max":  1050
+                                                       },
+                       "classroomGuide":  {
+                                              "lessonFlow":  [
+                                                                 {
+                                                                     "activity":  "使用 Thonny IDE 燒錄 MicroPython 韌體，寫程式讓 ESP32 連上 2.4GHz Wi-Fi 取得 IP。",
+                                                                     "step":  "第 1～2 節｜燒錄韌體與 Wi-Fi 連線"
+                                                                 },
+                                                                 {
+                                                                     "activity":  "接上 DHT22 溫濕度感測器，透過 HTTP/MQTT 將數據即時上傳到雲端儀表板或 Google Sheets。",
+                                                                     "step":  "第 3～4 節｜雲端物聯網（IoT）"
+                                                                 },
+                                                                 {
+                                                                     "activity":  "在 ESP32 架設簡易 Web Server 用手機控制 LED，或利用 S3 效能體驗簡易語音／影像辨識。",
+                                                                     "step":  "第 5～6 節｜網頁遠端控制與 AI"
+                                                                 }
+                                                             ],
+                                              "prepTime":  "課前確認教室有穩定的 2.4GHz Wi-Fi（或手機熱點），並在電腦安裝 Thonny IDE（MicroPython）或 Arduino IDE（需載入 ESP32 開發板管理員網址）。",
+                                              "tutorials":  [
+                                                                {
+                                                                    "title":  "MicroPython 官方 ESP32 指南",
+                                                                    "url":  "https://docs.micropython.org/en/latest/esp32/quickref.html",
+                                                                    "note":  "官方腳位與 Wi-Fi/GPIO 語法參考",
+                                                                    "type":  "網站教學"
+                                                                },
+                                                                {
+                                                                    "title":  "台灣智能感測科技－ESP32 教學部落格",
+                                                                    "url":  "https://www.taiwansensor.com.tw",
+                                                                    "note":  "繁體中文 Thonny 與 ESP32 實戰教學",
+                                                                    "type":  "網站教學"
+                                                                },
+                                                                {
+                                                                    "title":  "YouTube 搜尋：ESP32 MicroPython Thonny 教學",
+                                                                    "url":  "https://www.youtube.com/results?search_query=ESP32+MicroPython+Thonny+%E6%95%99%E5%AD%B8",
+                                                                    "note":  "手把手示範韌體燒錄與 Wi-Fi 連網實作",
+                                                                    "type":  "影片教學"
+                                                                }
+                                                            ]
+                                          },
+                       "accessories":  [
+                                           {
+                                               "howToUse":  "將 ESP32 裸板對準方向插在擴展板上，即可用公對母杜邦線接感測器。",
+                                               "name":  "ESP32 專用 GPIO 擴展板",
+                                               "priceTwd":  "NT$ 180～250",
+                                               "linkLabel":  "傑森創工參考",
+                                               "required":  true,
+                                               "whatItDoes":  "解決裸板插麵包板會佔滿孔位的問題，並提供穩定電源與防反接保護",
+                                               "url":  "https://www.jmaker.com.tw"
+                                           },
+                                           {
+                                               "howToUse":  "連接電腦與 ESP32-S3 的 UART/COM 接口。",
+                                               "name":  "資料傳輸用 USB Type-C 線",
+                                               "priceTwd":  "NT$ 60～120",
+                                               "linkLabel":  "傑森創工參考",
+                                               "required":  true,
+                                               "whatItDoes":  "一般手機純充電線無法傳資料，必須用具備資料線芯的 Type-C 線",
+                                               "url":  "https://www.jmaker.com.tw"
+                                           },
+                                           {
+                                               "howToUse":  "務必接在 3.3V 電源腳位，切勿誤接 5V 燒毀晶片。",
+                                               "name":  "3.3V OLED 螢幕＋DHT22 溫濕度組",
+                                               "priceTwd":  "NT$ 180～280",
+                                               "linkLabel":  "台灣智能感測參考",
+                                               "required":  false,
+                                               "whatItDoes":  "製作免電腦螢幕即可顯示的連網氣象站",
+                                               "url":  "https://www.taiwansensor.com.tw"
+                                           }
+                                       ]
+                   },
+                   {
+                       "id":  "mpython-2",
+                       "category":  "esp32",
+                       "categoryLabel":  "ESP32 / ESP32-S3 系列",
+                       "name":  "掌控板 2.0（mPython ESP32 教學板）",
+                       "tagline":  "把 ESP32、OLED 螢幕、RGB 燈與多種感測器整合在一片板上，免接線即可上 AIoT 與 Python",
+                       "gradeLevels":  [
+                                           "國小 6 年級",
+                                           "國中 7 年級",
+                                           "國中 8 年級",
+                                           "國中 9 年級"
+                                       ],
+                       "scenarios":  [
+                                         "aiot-networking",
+                                         "elementary-block-intro"
+                                     ],
+                       "singleBoardPriceTwd":  {
+                                                   "min":  1300,
+                                                   "max":  1400,
+                                                   "note":  "蝦皮／飆機器人等台灣創客賣場單機現貨參考價"
+                                               },
+                       "starterKitPriceTwd":  {
+                                                  "min":  1600,
+                                                  "max":  2500,
+                                                  "label":  "掌控板 2.0 含擴展板與基礎感測套件",
+                                                  "note":  "基礎擴充套件約 NT$1,600～$2,500；大型創客培訓豪華套組（如樂動魔盒）可達 NT$8,000 以上"
+                                              },
+                       "recommendedClassBudgetUnit":  1400,
+                       "languages":  [
+                                         "Mind+ 圖形化",
+                                         "Python (mPython)",
+                                         "Arduino C/C++"
+                                     ],
+                       "connectivity":  [
+                                            "2.4GHz Wi-Fi",
+                                            "Bluetooth",
+                                            "USB Type-C"
+                                        ],
+                       "wiringDifficulty":  1,
+                       "classroomStorageScore":  5,
+                       "scores":  {
+                                      "easeOfUse":  5,
+                                      "expandability":  4,
+                                      "connectivity":  5,
+                                      "budgetFriendly":  3,
+                                      "classroomDurability":  4
+                                  },
+                       "bestFor":  [
+                                       "想教 Python 與 Wi-Fi 物聯網，但不想讓學生在麵包板除錯的班級",
+                                       "螢幕顯示互動遊戲、氣象站與語音辨識入門"
+                                   ],
+                       "watchOuts":  [
+                                         "單板價格高於裸 ESP32 約 3～4 倍，採購需衡量班級人數與預算",
+                                         "金手指邊緣接腳若需外接馬達，仍需搭配專用擴展板"
+                                     ],
+                       "accessoriesNeeded":  [
+                                                 "USB Type-C 傳輸線",
+                                                 "矽膠保護套（保護板載 OLED 螢幕）"
+                                             ],
+                       "sources":  [
+                                       {
+                                           "title":  "蝦皮購物－飆機器人等台灣創客賣場（掌控板 2.0）",
+                                           "url":  "https://shopee.tw",
+                                           "priceObserved":  "單機約 NT$1,300 ～ NT$1,400",
+                                           "checkedAt":  "2026-12-09"
+                                       }
+                                   ],
+                       "realTotalWithAccessoriesTwd":  {
+                                                           "summary":  "含掌控板 2.0 主機 + 資料傳輸 Type-C 線 + 矽膠保護殼（若需接馬達另購擴展板）",
+                                                           "min":  1480,
+                                                           "max":  2100
+                                                       },
+                       "classroomGuide":  {
+                                              "lessonFlow":  [
+                                                                 {
+                                                                     "activity":  "免接線在板載 OLED 螢幕顯示中文文字與圖形，利用三軸加速度計做電子水平儀。",
+                                                                     "step":  "第 1～2 節｜OLED 螢幕與板載感測器"
+                                                                 },
+                                                                 {
+                                                                     "activity":  "透過聲控燈光與 RGB 燈帶效果，帶學生從圖形化積木無痛過渡到 Python 語法。",
+                                                                     "step":  "第 3～4 節｜Mind+ 積木轉 Python"
+                                                                 },
+                                                                 {
+                                                                     "activity":  "連上 Wi-Fi 抓取網路即時天氣顯示在 OLED 上，或做簡易語音辨識互動裝置。",
+                                                                     "step":  "第 5～6 節｜AIoT 連網專題"
+                                                                 }
+                                                             ],
+                                              "prepTime":  "下載安裝 Mind+（支援積木與 Python 雙模式）或 mPython X，確認教室有 2.4GHz Wi-Fi 即可免接線開課。",
+                                              "tutorials":  [
+                                                                {
+                                                                    "title":  "mPython 掌控板官方幫助文件",
+                                                                    "url":  "https://mpython-esp32s3-doc.readthedocs.io/",
+                                                                    "note":  "完整收錄螢幕顯示、感測器讀取與 Wi-Fi 範例",
+                                                                    "type":  "網站教學"
+                                                                },
+                                                                {
+                                                                    "title":  "Mind+ 官方編程平台",
+                                                                    "url":  "https://mindplus.cc/",
+                                                                    "note":  "支援掌控板圖形化與 Python 一鍵切換",
+                                                                    "type":  "網站教學"
+                                                                },
+                                                                {
+                                                                    "title":  "YouTube 搜尋：掌控板 mPython 教學",
+                                                                    "url":  "https://www.youtube.com/results?search_query=%E6%8E%8C%E6%8E%A7%E6%9D%BF+mPython+%E6%95%99%E5%AD%B8",
+                                                                    "note":  "觀看 OLED 螢幕與物聯網實作影片",
+                                                                    "type":  "影片教學"
+                                                                }
+                                                            ]
+                                          },
+                       "accessories":  [
+                                           {
+                                               "howToUse":  "插上掌控板側面 Type-C 孔並連接電腦。",
+                                               "name":  "資料傳輸用 USB Type-C 線",
+                                               "priceTwd":  "NT$ 60～120",
+                                               "linkLabel":  "創客賣場參考",
+                                               "required":  true,
+                                               "whatItDoes":  "供電與燒錄程式必備（部分單機包裝未附線材）",
+                                               "url":  "https://shopee.tw"
+                                           },
+                                           {
+                                               "howToUse":  "套上主機外框即可，預留金手指與 Type-C 開孔。",
+                                               "name":  "掌控板專用矽膠保護套",
+                                               "priceTwd":  "NT$ 90～150",
+                                               "linkLabel":  "創客賣場參考",
+                                               "required":  true,
+                                               "whatItDoes":  "保護板載 OLED 玻璃螢幕不被學生壓破或刮傷",
+                                               "url":  "https://shopee.tw"
+                                           },
+                                           {
+                                               "howToUse":  "將掌控板插入擴展板插槽即可進行自走車或機械專題。",
+                                               "name":  "掌控板 I/O 擴展板（含電池座）",
+                                               "priceTwd":  "NT$ 350～550",
+                                               "linkLabel":  "創客賣場參考",
+                                               "required":  false,
+                                               "whatItDoes":  "將金手指轉成標準 3-pin 接頭並供電，可外接馬達與感測器",
+                                               "url":  "https://shopee.tw"
+                                           }
+                                       ]
+                   },
+                   {
+                       "id":  "makeblock-mbot2",
+                       "category":  "robotics",
+                       "categoryLabel":  "機器人與無線模組主控板",
+                       "name":  "Makeblock mBot2（CyberPi 智慧機器人）",
+                       "tagline":  "搭載 CyberPi 彩屏主控板與編碼馬達，支援 Scratch 與 Python，校內機器人與競賽主力",
+                       "gradeLevels":  [
+                                           "國小 5 年級",
+                                           "國小 6 年級",
+                                           "國中 7 年級",
+                                           "國中 8 年級",
+                                           "國中 9 年級"
+                                       ],
+                       "scenarios":  [
+                                         "robotics-classroom-storage",
+                                         "aiot-networking"
+                                     ],
+                       "singleBoardPriceTwd":  null,
+                       "singleBoardPriceNote":  "mBot2 為完整輪型機器人教育套裝（內含 CyberPi 主控板、底盤、編碼馬達與感測器）",
+                       "starterKitPriceTwd":  {
+                                                  "min":  4980,
+                                                  "max":  5500,
+                                                  "label":  "mBot2 智慧機器人標準教育套裝",
+                                                  "note":  "台灣授權經銷商標準價約 NT$4,980（含教材組合包約 NT$4,980～$5,500；第一代 mBot v1.1 約 NT$3,000～$3,500）"
+                                              },
+                       "recommendedClassBudgetUnit":  4980,
+                       "languages":  [
+                                         "mBlock 積木",
+                                         "Python"
+                                     ],
+                       "connectivity":  [
+                                            "2.4GHz Wi-Fi",
+                                            "Bluetooth",
+                                            "USB Type-C"
+                                        ],
+                       "wiringDifficulty":  1,
+                       "classroomStorageScore":  4,
+                       "scores":  {
+                                      "easeOfUse":  5,
+                                      "expandability":  4,
+                                      "connectivity":  5,
+                                      "budgetFriendly":  2,
+                                      "classroomDurability":  5
+                                  },
+                       "bestFor":  [
+                                       "國小高年級～國中循跡車、避障車與機器人競賽",
+                                       "跨科整合專題與資優社團 AIoT 機器人課程"
+                                   ],
+                       "watchOuts":  [
+                                         "建議每 2～3 位學生共用 1 台以控制採購預算",
+                                         "防呆線材卡榫若被學生暴力拔除易斷裂，採購時建議多備 20% 備用線材",
+                                         "預設電池與充電管理需規劃教室集中充電區"
+                                     ],
+                       "accessoriesNeeded":  [
+                                                 "備用連接線材與螺絲包",
+                                                 "標準化塑膠收納箱（可整台平放）",
+                                                 "USB Type-C 充電線／多孔充電座"
+                                             ],
+                       "sources":  [
+                                       {
+                                           "title":  "奧斯丁國際 OURSTEAM（Makeblock mBot2 智慧機器人）",
+                                           "url":  "https://www.oursteam.com.tw",
+                                           "priceObserved":  "約 NT$4,980",
+                                           "checkedAt":  "2026-12-09"
+                                       },
+                                       {
+                                           "title":  "智觀科創／台灣授權經銷商（mBot2 教育套裝）",
+                                           "url":  "https://www.icci.com.tw",
+                                           "priceObserved":  "NT$4,980 ～ NT$5,500",
+                                           "checkedAt":  "2026-12-09"
+                                       }
+                                   ],
+                       "realTotalWithAccessoriesTwd":  {
+                                                           "summary":  "含 mBot2 標準套裝（已含 CyberPi 與充電池）+ 備用連接線包 + 標準塑膠收納箱",
+                                                           "min":  5200,
+                                                           "max":  5900
+                                                       },
+                       "classroomGuide":  {
+                                              "lessonFlow":  [
+                                                                 {
+                                                                     "activity":  "控制編碼馬達精準前進 50 公分、轉彎 90 度，並在 CyberPi 彩屏顯示速度。",
+                                                                     "step":  "第 1～2 節｜CyberPi 螢幕與編碼馬達"
+                                                                 },
+                                                                 {
+                                                                     "activity":  "運用內建四路顏色感測器與超音波，完成「黑線循跡」與「自動避障」挑戰。",
+                                                                     "step":  "第 3～4 節｜超音波避障與四路循跡"
+                                                                 },
+                                                                 {
+                                                                     "activity":  "兩台車透過 Wi-Fi 廣播連動，或進行班級循跡競速賽。",
+                                                                     "step":  "第 5～6 節｜Wi-Fi 聯網與競技賽"
+                                                                 }
+                                                             ],
+                                              "prepTime":  "建議每 2～3 位學生共用 1 台。課前先將車體組裝完成並充飽電，教室電腦安裝 mBlock 5（或使用網頁版＋mLink）。",
+                                              "tutorials":  [
+                                                                {
+                                                                    "title":  "Makeblock Education mBot2 官方教材頁",
+                                                                    "url":  "https://education.makeblock.com/mbot2/",
+                                                                    "note":  "官方硬體規格、課程指南與教師手冊",
+                                                                    "type":  "網站教學"
+                                                                },
+                                                                {
+                                                                    "title":  "mBlock 5 官方軟體與線上編輯器",
+                                                                    "url":  "https://www.mblock.cc/",
+                                                                    "note":  "支援積木與 Python 雙模式編程",
+                                                                    "type":  "網站教學"
+                                                                },
+                                                                {
+                                                                    "title":  "YouTube 搜尋：mBot2 新手入門教學",
+                                                                    "url":  "https://www.youtube.com/results?search_query=mBot2+%E6%96%B0%E6%89%8B%E5%85%A5%E9%96%80%E6%95%99%E5%AD%B8",
+                                                                    "note":  "繁體中文開箱、組裝與循跡程式示範",
+                                                                    "type":  "影片教學"
+                                                                }
+                                                            ]
+                                          },
+                       "accessories":  [
+                                           {
+                                               "howToUse":  "拔線時提醒學生先壓住卡榫再輕拉，斷裂時直接替換。",
+                                               "name":  "備用 mBuild 連接線與螺絲包",
+                                               "priceTwd":  "NT$ 150～250",
+                                               "linkLabel":  "奧斯丁國際參考",
+                                               "required":  true,
+                                               "whatItDoes":  "防呆線材卡榫若被學生暴力拔除易斷裂，備品可避免整台車停擺",
+                                               "url":  "https://www.oursteam.com.tw"
+                                           },
+                                           {
+                                               "howToUse":  "每箱放 1 台車＋1 條 Type-C 充電線，貼上組別編號。",
+                                               "name":  "標準塑膠收納箱（可平放整台車）",
+                                               "priceTwd":  "NT$ 120～200",
+                                               "linkLabel":  "智觀科創參考",
+                                               "required":  true,
+                                               "whatItDoes":  "下課免拆解車體直接整台放入收納，大幅延長機構壽命",
+                                               "url":  "https://www.icci.com.tw"
+                                           },
+                                           {
+                                               "howToUse":  "放於教室講台旁充電區，下課統一插上充電。",
+                                               "name":  "多孔 USB Type-C 充電座",
+                                               "priceTwd":  "NT$ 400～700",
+                                               "linkLabel":  "奧斯丁國際參考",
+                                               "required":  false,
+                                               "whatItDoes":  "一次幫 6～10 台 mBot2 集中充電，省去教師逐台插拔時間",
+                                               "url":  "https://www.oursteam.com.tw"
+                                           }
+                                       ]
+                   },
+                   {
+                       "id":  "sam-labs-kit",
+                       "category":  "robotics",
+                       "categoryLabel":  "機器人與無線模組主控板",
+                       "name":  "SAM Labs 無線藍牙積木模組套組",
+                       "tagline":  "完全免接線的藍牙無線積木模組，拖拉連線即可運作，適合國小中低～高年級創意發想",
+                       "gradeLevels":  [
+                                           "國小 4 年級",
+                                           "國小 5 年級",
+                                           "國小 6 年級"
+                                       ],
+                       "scenarios":  [
+                                         "elementary-block-intro",
+                                         "robotics-classroom-storage"
+                                     ],
+                       "singleBoardPriceTwd":  null,
+                       "singleBoardPriceNote":  "SAM Labs 僅以無線模組套組形式販售，不單獨零售單一模組",
+                       "starterKitPriceTwd":  {
+                                                  "min":  2850,
+                                                  "max":  5800,
+                                                  "label":  "Alpha Kit / STEAM Kit 入門套組",
+                                                  "note":  "Alpha Kit 台灣網購約 NT$2,850；大型 Classroom Kit（供 30 人）國際通路參考價約 USD 800～1,600（約 NT$25,600～$51,200），需洽台灣獨家代理廣天國際專案報價"
+                                              },
+                       "recommendedClassBudgetUnit":  2850,
+                       "languages":  [
+                                         "SAM Studio 圖形化流程",
+                                         "Blockly"
+                                     ],
+                       "connectivity":  [
+                                            "Bluetooth (BLE) 無線配對"
+                                        ],
+                       "wiringDifficulty":  1,
+                       "classroomStorageScore":  5,
+                       "scores":  {
+                                      "easeOfUse":  5,
+                                      "expandability":  2,
+                                      "connectivity":  4,
+                                      "budgetFriendly":  2,
+                                      "classroomDurability":  4
+                                  },
+                       "bestFor":  [
+                                       "完全不想碰電線與電路的國小創意設計課程",
+                                       "快速原型驗證與跨領域（自然／藝術）互動裝置"
+                                   ],
+                       "watchOuts":  [
+                                         "單價較高且擴充性不如開源開發板（無法接第三方感測器）",
+                                         "教室內若同時有 30 組藍牙模組，需做好模組編號與配對管理，避免連錯組別"
+                                     ],
+                       "accessoriesNeeded":  [
+                                                 "平板或支援藍牙的筆電（Windows / Chromebook / iPad）",
+                                                 "多孔 USB 充電座（為無線積木充電）"
+                                             ],
+                       "sources":  [
+                                       {
+                                           "title":  "廣天國際有限公司（SAM Labs 台灣獨家代理）",
+                                           "url":  "https://www.calculator.com.tw",
+                                           "priceObserved":  "Alpha Kit 約 NT$2,850；班級套組需專案詢價",
+                                           "checkedAt":  "2026-12-09"
+                                       },
+                                       {
+                                           "title":  "Midwest Technology Products（國際通路 Classroom Kit 參考價）",
+                                           "url":  "https://www.midwesttechnology.com",
+                                           "priceObserved":  "原廠／國際通路參考價 USD 800 ～ USD 1,600",
+                                           "checkedAt":  "2026-12-09"
+                                       }
+                                   ],
+                       "realTotalWithAccessoriesTwd":  {
+                                                           "summary":  "含 SAM Labs 無線模組套組 + 多孔 USB 充電座（需自備支援藍牙之平板或筆電）",
+                                                           "min":  3200,
+                                                           "max":  6200
+                                                       },
+                       "classroomGuide":  {
+                                              "lessonFlow":  [
+                                                                 {
+                                                                     "activity":  "長按實體積木開機，在 SAM Studio 拖拉「按鈕 → 亮燈／馬達」，3 分鐘完成第一個互動裝置。",
+                                                                     "step":  "第 1～2 節｜藍牙配對與邏輯連線"
+                                                                 },
+                                                                 {
+                                                                     "activity":  "結合紙箱與美勞材料，用無線馬達與光感測器做出「自動感應垃圾桶」或「摩天輪」。",
+                                                                     "step":  "第 3～4 節｜跨領域創意機構"
+                                                                 },
+                                                                 {
+                                                                     "activity":  "加入計數器、比較器積木，完成小組創意專題並上台發表。",
+                                                                     "step":  "第 5～6 節｜進階條件判斷與發表"
+                                                                 }
+                                                             ],
+                                              "prepTime":  "課前將所有無線積木充飽電並貼上組別貼紙（如 A1、A2），平板／Chromebook 開啟 SAM Studio 網頁或 App。",
+                                              "tutorials":  [
+                                                                {
+                                                                    "title":  "SAM Labs 官方網站與教案",
+                                                                    "url":  "https://samlabs.com/",
+                                                                    "note":  "官方系統介紹與跨科 STEAM 教案",
+                                                                    "type":  "網站教學"
+                                                                },
+                                                                {
+                                                                    "title":  "ETCHK SAM Labs 中文教學資源庫",
+                                                                    "url":  "https://www.etchk.com/pages/sam-labs",
+                                                                    "note":  "繁體中文藍牙配對與各類模組功能圖解",
+                                                                    "type":  "網站教學"
+                                                                },
+                                                                {
+                                                                    "title":  "SAM Labs 官方 YouTube 教學頻道",
+                                                                    "url":  "https://www.youtube.com/@SAMLabselectronics",
+                                                                    "note":  "包含教師實戰技巧與模組應用示範",
+                                                                    "type":  "影片教學"
+                                                                }
+                                                            ]
+                                          },
+                       "accessories":  [
+                                           {
+                                               "howToUse":  "使用套組附的 Micro-USB 分接線集中於教師桌充電。",
+                                               "name":  "多孔 USB 集中充電座（10 孔）",
+                                               "priceTwd":  "NT$ 450～800",
+                                               "linkLabel":  "廣天國際代理參考",
+                                               "required":  true,
+                                               "whatItDoes":  "無線積木皆靠內建電池運作，課後需大量同時充電",
+                                               "url":  "https://www.calculator.com.tw"
+                                           },
+                                           {
+                                               "howToUse":  "確認教室平板藍牙已開啟，並依組別編號配對避免連錯。",
+                                               "name":  "支援藍牙之平板 / Chromebook",
+                                               "priceTwd":  "學校現有設備",
+                                               "linkLabel":  "SAM Labs 官方規格",
+                                               "required":  true,
+                                               "whatItDoes":  "執行 SAM Studio 並透過 BLE 與無線積木配對",
+                                               "url":  "https://samlabs.com/"
+                                           }
+                                       ]
+                   },
+                   {
+                       "id":  "breadboard-base-plate",
+                       "category":  "prototyping",
+                       "categoryLabel":  "萬用基礎板 / 原型板",
+                       "name":  "UNO / ESP32 麵包板整合固定底座",
+                       "tagline":  "把主控板與麵包板鎖在同一片壓克力底板上，徹底解決學生拿起來線就全散的教室惡夢",
+                       "gradeLevels":  [
+                                           "國小 6 年級",
+                                           "國中 7 年級",
+                                           "國中 8 年級",
+                                           "國中 9 年級"
+                                       ],
+                       "scenarios":  [
+                                         "junior-high-circuits",
+                                         "robotics-classroom-storage"
+                                     ],
+                       "singleBoardPriceTwd":  {
+                                                   "min":  25,
+                                                   "max":  80,
+                                                   "note":  "通用白牌壓克力底板約 NT$25～$40；傑森創工 UNO R3 實驗平臺含螺絲腳墊約 NT$70～$80"
+                                               },
+                       "starterKitPriceTwd":  {
+                                                  "min":  150,
+                                                  "max":  250,
+                                                  "label":  "壓克力固定底板＋400/830 孔麵包板整合組",
+                                                  "note":  "含底板、麵包板、固定銅柱螺絲與基礎杜邦線（不含主控板）"
+                                              },
+                       "recommendedClassBudgetUnit":  200,
+                       "languages":  [
+                                         "不適用（硬體固定輔具）"
+                                     ],
+                       "connectivity":  [
+                                            "不適用（硬體固定輔具）"
+                                        ],
+                       "wiringDifficulty":  2,
+                       "classroomStorageScore":  5,
+                       "scores":  {
+                                      "easeOfUse":  4,
+                                      "expandability":  5,
+                                      "connectivity":  1,
+                                      "budgetFriendly":  5,
+                                      "classroomDurability":  4
+                                  },
+                       "bestFor":  [
+                                       "搭配 Arduino UNO R3 或 ESP32 進行多週連續專題實作",
+                                       "下課免拆線直接平放疊收入教室標準收納箱"
+                                   ],
+                       "watchOuts":  [
+                                         "採購前先量好教室現有收納箱內徑，確保底板尺寸可平放",
+                                         "單買裸麵包板背膠容易黏死或脫落，務必選有螺絲鎖孔的整合底板"
+                                     ],
+                       "accessoriesNeeded":  [
+                                                 "400 孔或 830 孔麵包板",
+                                                 "M3 銅柱與螺絲包（建議多備）"
+                                             ],
+                       "sources":  [
+                                       {
+                                           "title":  "傑森創工 JMaker（Arduino 實驗平臺 UNO R3 底板）",
+                                           "url":  "https://www.jmaker.com.tw",
+                                           "priceObserved":  "NT$70 ～ NT$80（單底板）",
+                                           "checkedAt":  "2026-12-09"
+                                       },
+                                       {
+                                           "title":  "露天拍賣／iCShop（通用 UNO R3 壓克力實驗底板）",
+                                           "url":  "https://www.ruten.com.tw",
+                                           "priceObserved":  "NT$25 ～ NT$40（單底板）",
+                                           "checkedAt":  "2026-12-09"
+                                       }
+                                   ],
+                       "realTotalWithAccessoriesTwd":  {
+                                                           "summary":  "含壓克力固定底板 + 400/830 孔麵包板 + M3 銅柱螺絲包（不含主控板）",
+                                                           "min":  180,
+                                                           "max":  280
+                                                       },
+                       "classroomGuide":  {
+                                              "lessonFlow":  [
+                                                                 {
+                                                                     "activity":  "學生在麵包板插拔電阻、LED 與感測器時，底板提供穩固支撐，不會因拉扯導致主板摔落。",
+                                                                     "step":  "課堂實作｜穩固接線不鬆脫"
+                                                                 },
+                                                                 {
+                                                                     "activity":  "未完成的跨週專題不需拔掉所有杜邦線，直接整片平放進分格收納箱，下週拿出來繼續做。",
+                                                                     "step":  "下課收納｜免拆線直接疊收"
+                                                                 }
+                                                             ],
+                                              "prepTime":  "建議教師或小幫手在開學前先將「底板＋麵包板＋主控板」用銅柱螺絲預先組裝好，學生上課直接拿整塊板子即可實作。",
+                                              "tutorials":  [
+                                                                {
+                                                                    "title":  "傑森創工－麵包板與實驗底板使用教學",
+                                                                    "url":  "https://www.jmaker.com.tw",
+                                                                    "note":  "認識麵包板內部導通方向與底板固定方式",
+                                                                    "type":  "網站教學"
+                                                                },
+                                                                {
+                                                                    "title":  "YouTube 搜尋：麵包板 怎麼用 Arduino 接線教學",
+                                                                    "url":  "https://www.youtube.com/results?search_query=%E9%BA%B5%E5%8C%85%E6%9D%BF+%E6%80%8E%E9%BA%BC%E7%94%A8+Arduino",
+                                                                    "note":  "新手必看的麵包板正負極與導通原理圖解",
+                                                                    "type":  "影片教學"
+                                                                }
+                                                            ]
+                                          },
+                       "accessories":  [
+                                           {
+                                               "howToUse":  "撕開背膠貼在壓克力底板右側（保留螺絲孔位）。",
+                                               "name":  "400 孔或 830 孔標準麵包板",
+                                               "priceTwd":  "NT$ 45～90",
+                                               "linkLabel":  "傑森創工參考",
+                                               "required":  true,
+                                               "whatItDoes":  "免焊接插接各種電子元件與感測器的核心工作區",
+                                               "url":  "https://www.jmaker.com.tw"
+                                           },
+                                           {
+                                               "howToUse":  "鎖在主板四個角落孔位上。",
+                                               "name":  "M3 銅柱與螺絲備品包",
+                                               "priceTwd":  "NT$ 30～60",
+                                               "linkLabel":  "露天拍賣參考",
+                                               "required":  true,
+                                               "whatItDoes":  "固定主控板並墊高絕緣，避免底部焊點刮傷桌面",
+                                               "url":  "https://www.ruten.com.tw"
+                                           }
+                                       ]
+                   }
+               ]
 }
   </script>
 
@@ -1901,9 +2785,17 @@
                   <span>${state.classQty} 組班級預估</span>
                   <span class="price-class-total num-tabular">${totalText}</span>
                 </div>
+                ${b.realTotalWithAccessoriesTwd ? `
+                <div class="price-row">
+                  <span>含必備附件可上課</span>
+                  <span class="price-real-total num-tabular">${fmt(b.realTotalWithAccessoriesTwd.min)}～${fmt(b.realTotalWithAccessoriesTwd.max)}</span>
+                </div>` : ""}
                 <div class="card-actions">
-                  <button type="button" class="btn-secondary" data-detail-id="${b.id}">
-                    查看細節與避坑建議
+                  <button type="button" class="btn-secondary" data-detail-id="${b.id}" data-detail-tab="guide">
+                    怎麼上課・附件與教學
+                  </button>
+                  <button type="button" class="btn-secondary" style="flex:0 0 auto;" data-detail-id="${b.id}" data-detail-tab="accessories">
+                    附件清單
                   </button>
                 </div>
               </div>
@@ -1924,7 +2816,7 @@
         });
 
         grid.querySelectorAll("[data-detail-id]").forEach((btn) => {
-          btn.addEventListener("click", () => openModal(btn.dataset.detailId));
+          btn.addEventListener("click", () => openModal(btn.dataset.detailId, btn.dataset.detailTab || "guide"));
         });
       }
 
@@ -2014,6 +2906,16 @@
               <td class="num-tabular" style="font-weight:700;color:var(--accent-primary);">${fmt(rangeB.min * state.classQty)} ～ ${fmt(rangeB.max * state.classQty)}</td>
             </tr>
             <tr>
+              <th>含必備附件可上課單價</th>
+              <td class="num-tabular" style="font-weight:700;color:var(--cat-3-text);">${a.realTotalWithAccessoriesTwd ? `${fmt(a.realTotalWithAccessoriesTwd.min)}～${fmt(a.realTotalWithAccessoriesTwd.max)}` : "-"}</td>
+              <td class="num-tabular" style="font-weight:700;color:var(--cat-3-text);">${b.realTotalWithAccessoriesTwd ? `${fmt(b.realTotalWithAccessoriesTwd.min)}～${fmt(b.realTotalWithAccessoriesTwd.max)}` : "-"}</td>
+            </tr>
+            <tr>
+              <th>必備附件項目</th>
+              <td>${(a.accessories || []).filter(x => x.required).map(x => x.name).join("、") || "-"}</td>
+              <td>${(b.accessories || []).filter(x => x.required).map(x => x.name).join("、") || "-"}</td>
+            </tr>
+            <tr>
               <th>程式語言</th>
               <td>${a.languages.join("、")}</td>
               <td>${b.languages.join("、")}</td>
@@ -2048,11 +2950,85 @@
         list.innerHTML = items.join("");
       }
 
-      function openModal(boardId) {
+      function openModal(boardId, defaultTab = "guide") {
         const b = DATA.boards.find((item) => item.id === boardId);
         if (!b) return;
         const modal = document.getElementById("detail-modal");
         const body = document.getElementById("modal-body");
+
+        const guide = b.classroomGuide || { prepTime: "", lessonFlow: [], tutorials: [] };
+        const accs = b.accessories || [];
+        const realTwd = b.realTotalWithAccessoriesTwd;
+
+        const renderTabContent = (tab) => {
+          if (tab === "guide") {
+            return `
+              <div class="modal-section" style="margin-top:0;padding-top:0;border-top:none;">
+                <h4>課前準備與環境設定</h4>
+                <p style="margin:0 0 12px;font-size:0.875rem;color:var(--text-secondary);">${guide.prepTime}</p>
+                <h4>課堂怎麼上（建議教學節次流程）</h4>
+                ${guide.lessonFlow.map(f => `
+                  <div class="lesson-step-card">
+                    <div class="lesson-step-title">${f.step}</div>
+                    <div style="font-size:0.875rem;color:var(--text-primary);">${f.activity}</div>
+                  </div>
+                `).join("")}
+                <h4 style="margin-top:14px;">網站教學與影片教學連結</h4>
+                ${guide.tutorials.map(t => `
+                  <a class="tutorial-link-card" href="${t.url}" target="_blank" rel="noopener noreferrer">
+                    <div>
+                      <div><span class="tutorial-type-badge">${t.type}</span><strong>${t.title}</strong></div>
+                      <div style="font-size:0.75rem;color:var(--text-secondary);margin-top:2px;">${t.note}</div>
+                    </div>
+                    <span style="font-size:0.75rem;color:var(--accent-primary);font-weight:700;white-space:nowrap;">前往查看 →</span>
+                  </a>
+                `).join("")}
+              </div>
+            `;
+          }
+          if (tab === "accessories") {
+            return `
+              <div class="modal-section" style="margin-top:0;padding-top:0;border-top:none;">
+                ${realTwd ? `
+                  <div class="acc-summary-banner">
+                    <strong>實際可上課單組估價：${fmt(realTwd.min)} ～ ${fmt(realTwd.max)}</strong><br/>
+                    <span style="font-size:0.8125rem;">${realTwd.summary}</span>
+                  </div>
+                ` : ""}
+                <h4>必備與加購附件器具清單</h4>
+                ${accs.map(a => `
+                  <div class="acc-card">
+                    <div class="acc-card-head">
+                      <div>
+                        <span class="${a.required ? "acc-badge-req" : "acc-badge-opt"}">${a.required ? "必備" : "選購"}</span>
+                        <strong style="margin-left:6px;font-size:0.9375rem;">${a.name}</strong>
+                      </div>
+                      <span class="num-tabular" style="font-weight:700;font-size:0.875rem;color:var(--accent-primary);">${a.priceTwd}</span>
+                    </div>
+                    <div style="font-size:0.8125rem;color:var(--text-primary);margin-bottom:4px;"><strong>能做什麼：</strong>${a.whatItDoes}</div>
+                    <div style="font-size:0.8125rem;color:var(--text-secondary);margin-bottom:6px;"><strong>怎麼使用：</strong>${a.howToUse}</div>
+                    <a href="${a.url}" target="_blank" rel="noopener noreferrer" style="font-size:0.75rem;color:var(--accent-primary);text-decoration:underline;">${a.linkLabel} →</a>
+                  </div>
+                `).join("")}
+              </div>
+            `;
+          }
+          return `
+            <div class="modal-section" style="margin-top:0;padding-top:0;border-top:none;">
+              <h4>最適合的教學場景</h4>
+              <ul>${b.bestFor.map((item) => `<li>${item}</li>`).join("")}</ul>
+            </div>
+            <div class="modal-section">
+              <h4>校內採購避坑點</h4>
+              <ul>${b.watchOuts.map((item) => `<li>${item}</li>`).join("")}</ul>
+            </div>
+            <div class="modal-section">
+              <h4>價格查核來源</h4>
+              <ul>${b.sources.map((s) => `<li><a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.title}</a>：${s.priceObserved}（${s.checkedAt}）</li>`).join("")}</ul>
+            </div>
+          `;
+        };
+
         body.innerHTML = `
           <span class="cat-badge cat-${b.category}">${b.categoryLabel}</span>
           <h2 id="modal-title" style="margin:10px 0 6px;font-size:1.375rem;">${b.name}</h2>
@@ -2060,24 +3036,22 @@
           <div class="modal-photo-wrap">
             <img class="modal-photo" src="${getBoardImgSrc(b.id)}" alt="${b.name} 產品大圖" />
           </div>
-
-          <div class="modal-section">
-            <h4>最適合的教學場景</h4>
-            <ul>${b.bestFor.map((item) => `<li>${item}</li>`).join("")}</ul>
+          <div class="modal-tabs" role="tablist">
+            <button type="button" class="modal-tab-btn" data-tab="guide" aria-selected="${defaultTab === "guide"}">怎麼上課與教學</button>
+            <button type="button" class="modal-tab-btn" data-tab="accessories" aria-selected="${defaultTab === "accessories"}">必備與加購附件</button>
+            <button type="button" class="modal-tab-btn" data-tab="pitfalls" aria-selected="${defaultTab === "pitfalls"}">採購避坑與來源</button>
           </div>
-          <div class="modal-section">
-            <h4>校內採購避坑點</h4>
-            <ul>${b.watchOuts.map((item) => `<li>${item}</li>`).join("")}</ul>
-          </div>
-          <div class="modal-section">
-            <h4>建議搭配採購配件</h4>
-            <ul>${b.accessoriesNeeded.map((item) => `<li>${item}</li>`).join("")}</ul>
-          </div>
-          <div class="modal-section">
-            <h4>價格查核來源</h4>
-            <ul>${b.sources.map((s) => `<li><a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.title}</a>：${s.priceObserved}（${s.checkedAt}）</li>`).join("")}</ul>
-          </div>
+          <div id="modal-tab-panel">${renderTabContent(defaultTab)}</div>
         `;
+
+        body.querySelectorAll(".modal-tab-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            body.querySelectorAll(".modal-tab-btn").forEach(x => x.setAttribute("aria-selected", "false"));
+            btn.setAttribute("aria-selected", "true");
+            document.getElementById("modal-tab-panel").innerHTML = renderTabContent(btn.dataset.tab);
+          });
+        });
+
         modal.classList.add("is-open");
       }
 
